@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Workspace Admin</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        /* iOS 26 Design System Variables */
+        :root {
+            --ios-bg: #F2F2F7;
+            --ios-card: rgba(255, 255, 255, 0.75);
+            --ios-blue: #007AFF;
+            --ios-red: #FF3B30;
+            --ios-text: #1C1C1E;
+            --ios-border: rgba(60, 60, 67, 0.12);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--ios-bg);
+            color: var(--ios-text);
+            background: radial-gradient(circle at top right, #e0eafc, #cfdef3, #e2e2e2, #fdfbfb);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @keyframes gradientBG { 
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; } 
+            100% { background-position: 0% 50%; } 
+        }
+
+        /* Glassmorphism Elements */
+        .ios-glass {
+            background: var(--ios-card);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(255,255,255,0.3);
+        }
+
+        .ios-card {
+            border-radius: 24px;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Input Controls */
+        .ios-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--ios-border);
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .ios-input:focus {
+            background: #ffffff;
+            border-color: var(--ios-blue);
+            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.15);
+        }
+
+        /* Buttons (Optimized) */
+        .ios-btn {
+            border-radius: 999px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ios-btn:active { transform: scale(0.95); }
+        
+        .ios-btn-primary { 
+            background: linear-gradient(135deg, var(--ios-blue), #0056b3); 
+            color: white; 
+            box-shadow: 0 8px 24px rgba(0, 122, 255, 0.3); 
+        }
+        .ios-btn-primary:hover { 
+            background: linear-gradient(135deg, #0088FF, #0066d6);
+            box-shadow: 0 12px 32px rgba(0, 122, 255, 0.45); 
+            transform: translateY(-1px);
+        }
+
+        /* Toggles */
+        .toggle-checkbox:checked + .toggle-label { background-color: #34C759; }
+        .toggle-checkbox:checked ~ .toggle-thumb { transform: translateX(24px); }
+        .toggle-thumb { transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        /* Views & Animations */
+        .view-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .view-section.active { 
+            display: flex; 
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        #dashboard-view.active, #form-view.active {
+            display: block;
+        }
+
+        /* Modals & Loaders */
+        .overlay {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(0,0,0,0.25);
+        }
+        .spinner {
+            border: 4px solid rgba(0, 122, 255, 0.2);
+            border-left-color: var(--ios-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 10px; }
+
+        /* Dropzone */
+        .dropzone { border: 2px dashed var(--ios-blue); background: rgba(0, 122, 255, 0.05); border-radius: 20px; cursor: pointer; transition: 0.2s; }
+        .dropzone:hover { background: rgba(0, 122, 255, 0.1); }
+    </style>
+</head>
+<body class="text-gray-800 antialiased selection:bg-blue-200">
+
+    <!-- ==========================================
+         VIEW 0: LOGIN PAGE
+    ========================================== -->
+    <div id="login-view" class="view-section active fixed inset-0 z-[100] flex-col items-center justify-center bg-[#F2F2F7] px-4 w-full h-full">
+        <div class="ios-glass p-8 md:p-12 rounded-[32px] max-w-sm w-full text-center space-y-6 shadow-2xl border border-white flex flex-col items-center">
+            
+            <div class="w-24 h-24 mx-auto rounded-[24px] bg-white shadow-lg overflow-hidden flex items-center justify-center p-2 border border-gray-100">
+                <img src="logo.png" alt="Logo" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23007AFF%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23e5f0ff%22/><path d=%22M50 20 L80 80 L20 80 Z%22/></svg>'">
+            </div>
+            
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900 tracking-tight">Admin Workspace</h2>
+                <p class="text-gray-500 text-sm mt-1">Enter your password to continue</p>
+            </div>
+            <div class="space-y-4 w-full">
+                <input type="password" id="loginPassword" class="ios-input text-center text-xl tracking-[0.3em] font-mono placeholder:tracking-normal" placeholder="••••••" onkeypress="if(event.key === 'Enter') handleLogin()">
+                <button onclick="handleLogin()" class="ios-btn ios-btn-primary w-full py-4 text-lg">Unlock Workspace</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="main-app" class="hidden w-full max-w-7xl mx-auto p-4 md:p-8 pb-32 md:pb-12">
+
+        <!-- ==========================================
+             VIEW 1: DASHBOARD
+        ========================================== -->
+        <div id="dashboard-view" class="view-section space-y-6 md:space-y-8">
+            <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mt-2">
+                <!-- Top Header Row (Optimized for Mobile & PC) -->
+                <div class="flex items-center justify-between w-full md:w-auto">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-14 h-14 md:w-16 md:h-16 rounded-[18px] bg-white shadow-md overflow-hidden flex items-center justify-center p-1 border border-gray-100">
+                            <img src="logo.png" alt="Logo" class="w-full h-full object-contain" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23007AFF%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23e5f0ff%22/><path d=%22M50 20 L80 80 L20 80 Z%22/></svg>'">
+                        </div>
+                        <div>
+                            <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight text-gray-900">Products</h1>
+                            <p class="text-gray-500 text-sm md:text-base font-medium" id="product-count">Loading database...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Add Button (Top Right) - Replaced with pure SVG to prevent missing icon -->
+                    <button onclick="openForm()" class="md:hidden ios-btn bg-blue-600 text-white w-10 h-10 rounded-full shadow-md flex items-center justify-center active:scale-95 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg>
+                    </button>
+                </div>
+                
+                <div class="flex items-center space-x-3 w-full md:w-auto mt-2 md:mt-0">
+                    <div class="relative w-full md:w-auto flex-grow">
+                        <i class="ph ph-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-lg"></i>
+                        <input type="text" id="searchInput" placeholder="Search items..." class="ios-glass rounded-full py-3.5 pl-11 pr-4 w-full md:w-72 outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm shadow-sm">
+                    </div>
+                    <!-- Desktop Add Button -->
+                    <button onclick="openForm()" class="hidden md:inline-flex ios-btn ios-btn-primary px-6 py-3.5 space-x-2 text-base shrink-0">
+                        <i class="ph ph-plus-circle text-xl"></i>
+                        <span>Add Product</span>
+                    </button>
+                </div>
+            </header>
+
+            <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-6">
+                <!-- Javascript will inject products here -->
+            </div>
+            
+            <div id="empty-state" class="hidden flex-col items-center justify-center py-24 text-center opacity-60">
+                <div class="w-24 h-24 bg-gray-200/50 rounded-full flex items-center justify-center mb-4">
+                    <i class="ph ph-package text-5xl text-gray-400"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800">No Products Yet</h3>
+                <p class="text-sm mt-1 text-gray-500">Add your first product to get started.</p>
+            </div>
+        </div>
+
+
+        <!-- ==========================================
+             VIEW 2: FORM (Add/Edit Product)
+        ========================================== -->
+        <div id="form-view" class="view-section max-w-4xl mx-auto space-y-6 pt-2">
+            
+            <header class="flex items-center justify-between sticky top-0 z-10 pt-2 pb-4 bg-[#F2F2F7]/90 backdrop-blur-xl">
+                <button type="button" onclick="closeForm()" class="ios-btn bg-white text-blue-600 px-4 py-2 space-x-1 text-sm shadow-sm border border-gray-200">
+                    <i class="ph ph-caret-left text-lg"></i>
+                    <span class="hidden sm:inline">Back</span>
+                </button>
+                <h2 id="form-title" class="text-xl md:text-2xl font-bold text-gray-900 truncate px-2">Add Product</h2>
+                <div class="w-[70px]"></div>
+            </header>
+
+            <form id="productForm" class="space-y-6">
+                
+                <div class="ios-glass ios-card p-5 md:p-8 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] md:text-xs font-bold text-gray-500 uppercase tracking-wider ml-1">Product Name *</label>
+                            <input type="text" id="productName" required class="ios-input" placeholder="e.g. Premium Item">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] md:text-xs font-bold text-gray-500 uppercase tracking-wider ml-1">Category *</label>
+                            <input type="text" id="category" list="categories" required class="ios-input" placeholder="Select or type...">
+                            <datalist id="categories">
+                                <option value="Electronics"><option value="Fashion"><option value="Home & Garden"><option value="Beauty">
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-[11px] md:text-xs font-bold text-gray-500 uppercase tracking-wider ml-1">Description</label>
+                        <textarea id="description" rows="3" class="ios-input resize-none" placeholder="Enter details..."></textarea>
+                    </div>
+                </div>
+
+                <div class="ios-glass ios-card p-5 md:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-bold text-gray-800">Variants & Pricing</h2>
+                        <button type="button" onclick="addQuantityRow()" class="text-xs bg-blue-100 text-blue-600 px-4 py-2 rounded-full font-bold hover:bg-blue-200 transition flex items-center space-x-1 active:scale-95">
+                            <i class="ph ph-plus text-sm"></i>
+                            <span>Variant</span>
+                        </button>
+                    </div>
+                    <div id="quantitiesContainer" class="space-y-3"></div>
+                </div>
+
+                <div class="ios-glass ios-card p-5 md:p-8">
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">Media (Up to 10 Images)</h2>
+                    <div id="dropzone" class="dropzone w-full p-8 flex flex-col items-center justify-center text-center">
+                        <div class="w-14 h-14 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mb-3">
+                            <i class="ph ph-image text-2xl"></i>
+                        </div>
+                        <p class="font-semibold text-gray-700">Click or drag images here</p>
+                        <input type="file" id="fileInput" multiple accept="image/*" class="hidden">
+                    </div>
+                    <div id="imagePreviewContainer" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 mt-5 empty:hidden"></div>
+                </div>
+
+                <div class="ios-glass ios-card p-5 md:p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] md:text-xs font-bold text-gray-500 uppercase tracking-wider ml-1">How to Use Guide</label>
+                            <textarea id="howToUse" rows="3" class="ios-input resize-none" placeholder="Instructions..."></textarea>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] md:text-xs font-bold text-gray-500 uppercase tracking-wider ml-1">Internal Notes</label>
+                            <textarea id="notes" rows="3" class="ios-input resize-none" placeholder="Hidden from public..."></textarea>
+                        </div>
+                    </div>
+                    <hr class="border-gray-200">
+                    <div class="flex items-center justify-between bg-white/50 p-4 rounded-2xl border border-white/60">
+                        <div>
+                            <h3 class="font-bold text-gray-800">Public Availability</h3>
+                            <p class="text-xs text-gray-500">Toggle to make visible in the storefront.</p>
+                        </div>
+                        <div class="relative inline-block w-14 h-8 select-none">
+                            <input type="checkbox" id="availabilityToggle" class="toggle-checkbox hidden" checked/>
+                            <label for="availabilityToggle" class="toggle-label block w-full h-full bg-gray-300 rounded-full cursor-pointer transition-colors duration-300"></label>
+                            <div class="toggle-thumb absolute top-1 left-1 w-6 h-6 bg-white rounded-full shadow-md pointer-events-none"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex justify-end pb-8 md:pb-0">
+                    <button type="submit" class="ios-btn ios-btn-primary w-full md:w-auto px-10 py-4 text-lg">
+                        <span id="submitBtnText">Save Product</span>
+                        <i class="ph ph-check-circle ml-2 text-xl"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         MODALS & OVERLAYS
+    ========================================== -->
+    
+    <div id="loader" class="fixed inset-0 z-[300] hidden overlay flex-col items-center justify-center">
+        <div class="ios-glass p-8 flex flex-col items-center space-y-4 rounded-3xl shadow-2xl">
+            <div class="spinner"></div>
+            <h3 class="text-lg font-bold text-gray-800" id="loader-text">Loading...</h3>
+        </div>
+    </div>
+
+    <div id="delete-modal" class="fixed inset-0 z-[120] hidden overlay flex-col items-center justify-center px-4 transition-opacity">
+        <div class="ios-glass ios-card p-6 md:p-8 flex flex-col items-center max-w-sm w-full text-center scale-95 transition-transform duration-300" id="delete-modal-card">
+            <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mb-4">
+                <i class="ph ph-trash text-3xl text-red-500"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-gray-900">Delete Product?</h3>
+            <p class="text-gray-500 text-sm mb-6">This action cannot be undone. Are you sure you want to completely remove this item?</p>
+            <div class="flex space-x-3 w-full">
+                <button onclick="closeDeleteModal()" class="ios-btn ios-btn-secondary flex-1 py-3.5">Cancel</button>
+                <button id="confirm-delete-btn" class="ios-btn ios-btn-danger flex-1 py-3.5 text-white !bg-red-500 hover:!bg-red-600">Delete</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC
+    ========================================== -->
+    <script>
+        // ⚠️ PASTE YOUR DEPLOYMENT URL HERE ⚠️
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx67stGuDQ_I795g7OdS0e-XQ0bZkzENNScdpJiyHKE5js4W4Z6yPVHvK_u6a6R8gsZ/exec'; 
+
+        // State Management
+        let allProducts = [];
+        let editingProductId = null;
+        let selectedImages = [];
+        let productToDelete = null;
+        const MAX_IMAGES = 10;
+
+        // Login Logic
+        function handleLogin() {
+            const pwdInput = document.getElementById('loginPassword');
+            if (pwdInput.value === 'MP2026') {
+                document.getElementById('login-view').classList.remove('active');
+                setTimeout(() => {
+                    document.getElementById('login-view').style.display = 'none';
+                    document.getElementById('main-app').classList.remove('hidden');
+                    switchView('dashboard-view');
+                    fetchProducts();
+                }, 400);
+            } else {
+                alert("Incorrect Password!");
+                pwdInput.value = '';
+                pwdInput.focus();
+            }
+        }
+
+        // Initialize UI Events
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const cards = document.querySelectorAll('.product-card');
+                cards.forEach(card => {
+                    const title = card.getAttribute('data-title').toLowerCase();
+                    const cat = card.getAttribute('data-category').toLowerCase();
+                    if(title.includes(term) || cat.includes(term)) card.style.display = 'flex';
+                    else card.style.display = 'none';
+                });
+            });
+            
+            // Delete confirmation event listener added properly here!
+            document.getElementById('confirm-delete-btn').addEventListener('click', executeDelete);
+        });
+
+        // --- GOOGLE DRIVE IMAGE PARSER (100% FIXED FOR THUMBNAILS) ---
+        // Converts standard Drive View Links to highly reliable Thumbnail API Links
+        function parseDriveUrl(url) {
+            if (!url || url.trim() === '') return 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23cbd5e1%22><rect width=%22100%22 height=%22100%22/></svg>';
+            if (url.startsWith('data:image')) return url; 
+
+            // Extract ID from /file/d/ID/view or ?id=ID
+            const match1 = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            const match2 = url.match(/id=([a-zA-Z0-9_-]+)/);
+            
+            let fileId = null;
+            if (match1) fileId = match1[1];
+            else if (match2) fileId = match2[1];
+
+            if (fileId) {
+                // Using Google Drive thumbnail API for reliable cross-origin loading
+                return `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
+            }
+            return url;
+        }
+
+        // -----------------------------------------
+        // API CALL WRAPPER
+        // -----------------------------------------
+        async function apiCall(payload) {
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            
+            const textRaw = await response.text();
+            
+            try {
+                return JSON.parse(textRaw);
+            } catch (error) {
+                if (textRaw.trim().startsWith('<')) {
+                    throw new Error("Apps Script URL is incorrect or permissions are wrong.\nDeploy as 'Execute as: Me' and 'Access: Anyone'.");
+                } else {
+                    throw new Error("Invalid server response.");
+                }
+            }
+        }
+
+        // -----------------------------------------
+        // API CALLS (CRUD)
+        // -----------------------------------------
+        async function fetchProducts() {
+            if (!SCRIPT_URL || SCRIPT_URL === 'PASTE_YOUR_DEPLOYMENT_URL_HERE') {
+                document.getElementById('product-count').innerText = "Setup Required";
+                const emptyState = document.getElementById('empty-state');
+                emptyState.innerHTML = `
+                    <i class="ph ph-warning-circle text-5xl text-orange-400 mb-3"></i>
+                    <h3 class="text-xl font-bold text-gray-800">Deployment Missing</h3>
+                    <p class="text-sm mt-1 text-gray-500">Paste your Google Apps Script URL in the code.</p>
+                `;
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            showLoader("Syncing Database...");
+            try {
+                const result = await apiCall({ action: 'read' });
+                if(result.status === 'success') {
+                    allProducts = result.data.reverse();
+                    renderDashboard();
+                } else {
+                    alert("Sync Error: " + result.message);
+                }
+            } catch (error) {
+                alert(error.message);
+            }
+            hideLoader();
+        }
+
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!SCRIPT_URL || SCRIPT_URL === 'PASTE_YOUR_DEPLOYMENT_URL_HERE') return;
+            
+            const action = editingProductId ? 'update' : 'add';
+            const payload = {
+                action: action,
+                id: editingProductId,
+                productName: document.getElementById('productName').value,
+                category: document.getElementById('category').value,
+                // Replace line breaks with 5 spaces before saving
+                description: document.getElementById('description').value.replace(/\r?\n/g, '     '),
+                quantities: getQuantitiesJSON(),
+                images: selectedImages,
+                // Replace line breaks with 5 spaces before saving
+                howToUse: document.getElementById('howToUse').value.replace(/\r?\n/g, '     '),
+                notes: document.getElementById('notes').value.replace(/\r?\n/g, '     '),
+                addedDate: editingProductId ? allProducts.find(p => p.id === editingProductId).addedDate : null,
+                availability: document.getElementById('availabilityToggle').checked
+            };
+
+            showLoader(action === 'add' ? "Publishing Product..." : "Updating Records...");
+
+            try {
+                const result = await apiCall(payload);
+                if (result.status === 'success') {
+                    closeForm();
+                    await fetchProducts(); 
+                } else {
+                    alert("Database Error:\n" + result.message);
+                }
+            } catch (error) {
+                alert(error.message);
+            }
+            hideLoader();
+        });
+
+        async function executeDelete() {
+            closeDeleteModal();
+            if (!SCRIPT_URL || SCRIPT_URL === '') return;
+
+            showLoader("Erasing Data...");
+            try {
+                const result = await apiCall({ action: 'delete', id: productToDelete });
+                if (result.status === 'success') {
+                    await fetchProducts();
+                } else {
+                    alert("Error: " + result.message);
+                }
+            } catch (error) {
+                alert(error.message);
+            }
+            productToDelete = null;
+            hideLoader();
+        }
+
+        // -----------------------------------------
+        // UI RENDERING
+        // -----------------------------------------
+        function renderDashboard() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            document.getElementById('product-count').innerText = `${allProducts.length} entries`;
+            
+            grid.innerHTML = '';
+
+            if(allProducts.length === 0) {
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+                
+                allProducts.forEach(product => {
+                    let priceHTML = `<div class="text-sm font-semibold text-gray-400 mt-1">Price N/A</div>`;
+                    
+                    if(product.quantities && product.quantities.length > 0) {
+                        const firstQty = product.quantities[0];
+                        const price = parseFloat(firstQty.price);
+                        const offer = parseFloat(firstQty.offer_price);
+
+                        if (!isNaN(offer) && offer > 0 && offer < price) {
+                            priceHTML = `
+                                <div class="flex items-center space-x-2 mt-1">
+                                    <span class="text-sm md:text-base font-bold text-red-500">Rs. ${offer}</span>
+                                    <span class="text-xs font-medium text-gray-400 line-through">Rs. ${price}</span>
+                                </div>
+                            `;
+                        } else if (!isNaN(price)) {
+                            priceHTML = `<div class="text-sm md:text-base font-bold text-gray-800 mt-1">Rs. ${price}</div>`;
+                        }
+                    }
+
+                    // Extract image using parser
+                    let mainImgSrc = parseDriveUrl(product.images && product.images[0] ? product.images[0] : null);
+
+                    const card = document.createElement('div');
+                    card.className = "ios-glass ios-card product-card p-3 md:p-4 flex flex-col cursor-pointer group bg-white/40";
+                    card.setAttribute('data-title', product.productName);
+                    card.setAttribute('data-category', product.category);
+                    
+                    card.innerHTML = `
+                        <div class="relative w-full aspect-square rounded-xl md:rounded-[20px] overflow-hidden mb-3 bg-gray-100 flex items-center justify-center border border-gray-200/60" onclick="editProduct('${product.id}')">
+                            <img src="${mainImgSrc}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 fill=%22%23f3f4f6%22><rect width=%22100%22 height=%22100%22/></svg>'">
+                            
+                            ${!product.availability ? `<div class="absolute top-2 right-2 bg-gray-900/80 backdrop-blur text-white text-[10px] md:text-xs font-bold px-2 py-1 rounded-md">Draft</div>` : ''}
+                            ${(product.quantities && product.quantities[0] && product.quantities[0].offer_price > 0 && product.quantities[0].offer_price < product.quantities[0].price) ? `<div class="absolute top-2 left-2 bg-red-500/90 backdrop-blur text-white text-[10px] md:text-xs font-bold px-2 py-1 rounded-md shadow-sm">SALE</div>` : ''}
+                        </div>
+                        <div class="flex-grow px-1" onclick="editProduct('${product.id}')">
+                            <div class="text-[10px] md:text-xs font-bold text-blue-500 uppercase tracking-widest mb-1 truncate">${product.category}</div>
+                            <h3 class="text-sm md:text-base font-bold leading-snug text-gray-900 line-clamp-2">${product.productName}</h3>
+                            ${priceHTML}
+                        </div>
+                        <div class="mt-3 flex space-x-2 pt-3 border-t border-gray-200/60">
+                            <button onclick="editProduct('${product.id}')" class="flex-1 bg-white hover:bg-gray-50 text-gray-700 font-semibold py-1.5 md:py-2 rounded-lg md:rounded-xl text-xs md:text-sm border border-gray-200 transition shadow-sm active:scale-95">Edit</button>
+                            <button onclick="openDeleteModal('${product.id}')" class="w-8 md:w-10 bg-red-50 hover:bg-red-100 text-red-500 rounded-lg md:rounded-xl flex items-center justify-center transition border border-red-100 active:scale-95">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"></path></svg>
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            }
+        }
+
+        // -----------------------------------------
+        // FORM NAVIGATION AND EDIT LOGIC
+        // -----------------------------------------
+        function openForm() {
+            editingProductId = null;
+            document.getElementById('form-title').innerText = "Add Product";
+            document.getElementById('submitBtnText').innerText = "Publish Product";
+            document.getElementById('productForm').reset();
+            
+            selectedImages = [];
+            renderImagePreviews();
+            
+            document.getElementById('quantitiesContainer').innerHTML = '';
+            addQuantityRow(); 
+
+            switchView('form-view');
+        }
+
+        function editProduct(id) {
+            const prod = allProducts.find(p => p.id === id);
+            if(!prod) return;
+
+            editingProductId = id;
+            document.getElementById('form-title').innerText = "Edit Product";
+            document.getElementById('submitBtnText').innerText = "Update Product";
+
+            document.getElementById('productName').value = prod.productName || '';
+            document.getElementById('category').value = prod.category || '';
+            
+            // Replace 5 spaces back to line breaks for editing
+            document.getElementById('description').value = (prod.description || '').replace(/     /g, '\n');
+            document.getElementById('howToUse').value = (prod.howToUse || '').replace(/     /g, '\n');
+            document.getElementById('notes').value = (prod.notes || '').replace(/     /g, '\n');
+            
+            document.getElementById('availabilityToggle').checked = prod.availability;
+
+            document.getElementById('quantitiesContainer').innerHTML = '';
+            if(prod.quantities && prod.quantities.length > 0) {
+                prod.quantities.forEach(q => addQuantityRow(q.qty, q.price, q.offer_price));
+            } else {
+                addQuantityRow();
+            }
+
+            // PRE-FILL EXISTING IMAGES
+            selectedImages = [];
+            if(prod.images && Array.isArray(prod.images)) {
+                prod.images.forEach(imgUrl => {
+                    if(imgUrl && imgUrl.trim() !== "") {
+                        selectedImages.push({ source: 'url', url: imgUrl });
+                    }
+                });
+            }
+            renderImagePreviews();
+
+            switchView('form-view');
+        }
+
+        function closeForm() { switchView('dashboard-view'); }
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // -----------------------------------------
+        // DYNAMIC VARIANTS
+        // -----------------------------------------
+        const quantitiesContainer = document.getElementById('quantitiesContainer');
+        
+        function addQuantityRow(qty = '', price = '', offer = '') {
+            const row = document.createElement('div');
+            // Optimized grid for mobile: items placed side-by-side perfectly
+            row.className = 'grid grid-cols-3 gap-1.5 md:gap-2 items-center bg-white/70 p-2 md:p-3 rounded-2xl border border-white shadow-sm mb-2 quantity-row relative pr-8 md:pr-12';
+            row.innerHTML = `
+                <input type="text" placeholder="Size/Qty" class="ios-input !px-2 !py-2.5 !text-xs md:!p-2.5 md:!text-sm qty-name" required value="${qty}">
+                <input type="number" placeholder="Price" class="ios-input !px-2 !py-2.5 !text-xs md:!p-2.5 md:!text-sm qty-price" required value="${price}">
+                <input type="number" placeholder="Offer" class="ios-input !px-2 !py-2.5 !text-xs md:!p-2.5 md:!text-sm qty-offer text-red-500 font-semibold" value="${offer}">
+                <button type="button" onclick="this.parentElement.remove()" class="absolute right-1 md:right-3 p-1.5 md:p-2 text-red-400 hover:bg-red-50 rounded-xl transition active:scale-90">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm48-88a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,128Z"></path></svg>
+                </button>
+            `;
+            quantitiesContainer.appendChild(row);
+        }
+
+        function getQuantitiesJSON() {
+            const rows = document.querySelectorAll('.quantity-row');
+            let data = [];
+            rows.forEach(row => {
+                data.push({
+                    qty: row.querySelector('.qty-name').value,
+                    price: row.querySelector('.qty-price').value,
+                    offer_price: row.querySelector('.qty-offer').value || null
+                });
+            });
+            return data;
+        }
+
+        // -----------------------------------------
+        // IMAGE COMPRESSION & PARSING
+        // -----------------------------------------
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('fileInput');
+        const imgContainer = document.getElementById('imagePreviewContainer');
+
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            processFiles(e.dataTransfer.files);
+        });
+        fileInput.addEventListener('change', (e) => processFiles(e.target.files));
+
+        function processFiles(files) {
+            const newFiles = Array.from(files).filter(file => file.type.startsWith('image/'));
+            if (selectedImages.length + newFiles.length > MAX_IMAGES) {
+                alert(`Maximum ${MAX_IMAGES} images allowed.`);
+                return;
+            }
+
+            newFiles.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        const MAX_SIZE = 1024; 
+
+                        if (width > height && width > MAX_SIZE) {
+                            height *= MAX_SIZE / width;
+                            width = MAX_SIZE;
+                        } else if (height > MAX_SIZE) {
+                            width *= MAX_SIZE / height;
+                            height = MAX_SIZE;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.8);
+
+                        selectedImages.push({
+                            source: 'base64',
+                            name: file.name.replace(/\.[^/.]+$/, "") + ".jpg", 
+                            mimeType: 'image/jpeg',
+                            base64: compressedBase64
+                        });
+                        renderImagePreviews();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+            fileInput.value = ''; 
+        }
+
+        function renderImagePreviews() {
+            imgContainer.innerHTML = '';
+            selectedImages.forEach((img, index) => {
+                const src = img.source === 'url' ? parseDriveUrl(img.url) : img.base64;
+                const div = document.createElement('div');
+                div.className = 'relative aspect-square rounded-xl md:rounded-2xl overflow-hidden border border-black/5 bg-white shadow-sm group';
+                div.innerHTML = `
+                    <img src="${src}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <button type="button" onclick="removeImage(${index})" class="bg-red-500 text-white p-2 md:p-3 rounded-full transform hover:scale-110 transition shadow-lg active:scale-95">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"></path></svg>
+                        </button>
+                    </div>
+                `;
+                imgContainer.appendChild(div);
+            });
+        }
+
+        function removeImage(index) {
+            selectedImages.splice(index, 1);
+            renderImagePreviews();
+        }
+
+        // -----------------------------------------
+        // UTILS / MODALS
+        // -----------------------------------------
+        function showLoader(text) {
+            document.getElementById('loader-text').innerText = text;
+            document.getElementById('loader').classList.remove('hidden');
+            document.getElementById('loader').classList.add('flex');
+        }
+        function hideLoader() {
+            document.getElementById('loader').classList.add('hidden');
+            document.getElementById('loader').classList.remove('flex');
+        }
+
+        function openDeleteModal(id) {
+            productToDelete = id;
+            document.getElementById('delete-modal').classList.remove('hidden');
+            document.getElementById('delete-modal').classList.add('flex');
+            setTimeout(() => document.getElementById('delete-modal-card').classList.remove('scale-95'), 10);
+        }
+        function closeDeleteModal() {
+            document.getElementById('delete-modal-card').classList.add('scale-95');
+            setTimeout(() => {
+                document.getElementById('delete-modal').classList.add('hidden');
+                document.getElementById('delete-modal').classList.remove('flex');
+            }, 300);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+.december-snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    z-index: 35;
+}
+.december-snow span {
+    position: absolute;
+    top: -24px;
+    color: white;
+    opacity: .8;
+    text-shadow: 0 1px 2px #607482;
+    animation: december-fall linear infinite;
+}
+@keyframes december-fall {
+    from { transform: translateX(-12px); }
+    to { transform: translate(28px, calc(100vh + 48px)) rotate(70deg); }
+}
+.snow-control {
+    display: block;
+    width: fit-content;
+    margin: .5rem auto;
+    padding: .5rem 1rem;
+    font: inherit;
+    font-size: .8rem;
+    color: inherit;
+    text-decoration: underline;
+}
+@media print, (prefers-reduced-motion: reduce) {
+    .december-snow, .snow-control { display: none; }
+}

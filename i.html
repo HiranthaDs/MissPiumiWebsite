@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <link rel="stylesheet" href="storefront.css">
+    <script src="storefront.js" defer></script>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="theme-color" content="#eea2c0"/>
+    
+    <!-- ADVANCED 100% OPTIMIZED SEO TAGS -->
+    <title>miss piumi | Ayurvedic Hair &amp; Skin Care in Sri Lanka</title>
+    <meta name="twitter:card" content="summary"/>
+    <meta name="description" content="Shop miss piumi herbal hair oils, soaps and Ayurvedic skin care by Piumi Srinayaka. Explore the collections, compare sizes and order from Sri Lanka."/>
+    <meta name="author" content="Piumi Sirinayake"/>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    
+    <!-- Canonical URL for advanced SEO -->
+    <link rel="canonical" href="https://misspiumi.com/" />
+    
+    <!-- Open Graph / Social Sharing Tags -->
+    <meta property="og:title" content="miss piumi | Ayurvedic Hair &amp; Skin Care in Sri Lanka"/>
+    <meta property="og:description" content="Shop miss piumi herbal hair oils, soaps and Ayurvedic skin care by Piumi Srinayaka. Explore the collections, compare sizes and order from Sri Lanka."/>
+    <meta property="og:image" content="https://misspiumi.com/logo.png"/>
+    <meta property="og:url" content="https://misspiumi.com/"/>
+    <meta property="og:site_name" content="miss piumi Cosmetics"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:locale" content="en_US"/>
+
+    <!-- PWA Icons -->
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <!-- Extremely Detailed Schema.org JSON-LD Markup for Google Search -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HealthAndBeautyBusiness",
+      "@id": "https://misspiumi.com/#organization",
+      "name": "miss piumi",
+      "founder": {
+        "@type": "Person",
+        "name": "Piumi Sirinayake"
+      },
+      "alternateName": [
+        "piumi cosmetics",
+        "piumi hansamali",
+        "miss piumi by piumi sirinayake",
+        "piumi cream"
+      ],
+      "description": "Premium Ayurvedic cosmetics, authentic piumi cream, and 100% organic herbal products in Sri Lanka.",
+      "url": "https://misspiumi.com",
+      "logo": "https://misspiumi.com/logo.png",
+      "image": "https://misspiumi.com/logo.png",
+      "sameAs": [
+        "https://www.facebook.com/piumihansamali",
+        "https://www.instagram.com/piumihansamali",
+        "https://www.tiktok.com/@piumi_srinayaka"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "LK"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://misspiumi.com/#website",
+      "url": "https://misspiumi.com/",
+      "name": "miss piumi Official Store",
+      "publisher": {
+        "@id": "https://misspiumi.com/#organization"
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- PapaParse for CSV parsing -->
+    <script src="vendor/papaparse-5.4.1.min.js"></script>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+    <!-- Google Fonts & Material Icons -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@600&family=Inter:wght@400;500;600;700&family=Georama:wght@300&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'saabuni-salmon': '#eea2c0',
+                        'saabuni-yellow': '#ffc133',
+                        'saabuni-dark': '#1a1a1a',
+                        'saabuni-gray': '#f4f4f4',
+                        'saabuni-cream': '#fcfaf8',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        lexend: ['"Lexend Deca"', 'sans-serif'],
+                        opensans: ['"Open Sans"', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                        georama: ['"Georama"', 'sans-serif'],
+                    },
+                    animation: {
+                        'infinite-scroll': 'infinite-scroll 120s linear infinite', 
+                    },
+                    keyframes: {
+                        'infinite-scroll': {
+                            from: { transform: 'translateX(0)' },
+                            to: { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-overlay { background: rgba(0, 0, 0, 0.3); }
+        .sticky-header { position: sticky; top: -1px; z-index: 50; }
+        .btn-transition { transition: all 0.3s ease; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Smooth scrolling for slider */
+        .scroll-smooth { scroll-behavior: smooth; }
+
+        /* Cinematic Text Animation Classes */
+        .char-span {
+            display: inline-block;
+            backface-visibility: hidden;
+            will-change: transform, opacity, filter;
+            transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                        filter 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            opacity: 0;
+            filter: blur(12px);
+            transform: translateY(30px) scale(0.95);
+        }
+        .char-span.active {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0) scale(1);
+        }
+        .char-span.exit {
+            opacity: 0;
+            filter: blur(12px);
+            transform: translateY(-30px) scale(1.05);
+        }
+        
+        /* Advanced SEO Hidden Elements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body class="font-sans text-saabuni-dark bg-saabuni-cream antialiased overflow-x-hidden">
+
+<!-- ULTRA OPTIMIZED SEO H1 (Invisible to users, read by Google) -->
+<h1 class="sr-only">miss piumi Official Store - Buy Authentic Piumi Cream, Luxury Ayurvedic Cosmetics & Herbal Skincare by Piumi Sirinayake (Piumi Hansamali)</h1>
+
+<!-- BEGIN: Announcement Bar (Trigger for Worldwide Delivery) -->
+<!-- UPDATED: Now uses whitespace-nowrap and smaller text on mobile to ensure a single line -->
+<div class="bg-saabuni-dark text-white text-[10px] sm:text-xs md:text-sm text-center py-2.5 px-2 md:px-4 cursor-pointer hover:bg-black transition-colors flex items-center justify-center gap-1 sm:gap-2 -mt-px whitespace-nowrap w-full overflow-hidden" onclick="window.location.href='contact us.html'">
+    <span class="truncate">🌍 We proudly offer Worldwide Delivery!</span>
+    <span class="font-bold underline shrink-0">Contact us for details</span>
+</div>
+<!-- END: Announcement Bar -->
+
+<!-- BEGIN: Main Header -->
+<header class="bg-saabuni-salmon text-white sticky-header shadow-md w-full">
+    <div class="w-full px-4 md:px-8 lg:px-12 py-4 flex items-center justify-between">
+        <a href="index.html" class="flex items-center shrink-0" title="miss piumi Official Store">
+            <img alt="miss piumi Luxury Ayurvedic Cosmetics Logo" class="h-16 md:h-20 w-auto object-contain" src="logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;" class="text-2xl font-bold tracking-tighter">miss piumi</span>
+        </a>
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-bold uppercase tracking-wider" aria-label="Main Navigation">
+            <a class="hover:text-saabuni-yellow transition-colors" href="index.html">Home</a>
+            <a class="hover:text-saabuni-yellow transition-colors" href="categories.html">All Products</a>
+            <a class="hover:text-saabuni-yellow transition-colors" href="about us.html">About Us</a>
+            <a class="hover:text-saabuni-yellow transition-colors" href="contact us.html">Contact</a>
+        </nav>
+        <div class="flex items-center space-x-5">
+            <button onclick="toggleCart(true)" class="hover:text-saabuni-yellow transition-colors cursor-pointer relative block" aria-label="Open Shopping Cart">
+                <span class="material-icons-round text-2xl">shopping_bag</span>
+                <span id="cart-badge" class="absolute -top-2 -right-2 bg-saabuni-yellow text-saabuni-dark text-[10px] font-bold h-5 w-5 flex items-center justify-center rounded-full hidden shadow-sm">0</span>
+            </button>
+            <!-- Mobile Menu Toggle Button -->
+            <button onclick="openMobileMenu()" class="md:hidden hover:text-saabuni-yellow transition-colors cursor-pointer relative block" aria-label="Open Mobile Menu">
+                <span class="material-icons-round text-3xl">menu</span>
+            </button>
+        </div>
+    </div>
+</header>
+<!-- END: Main Header -->
+
+<!-- BEGIN: Advanced Mobile Menu Sidebar -->
+<div id="mobile-menu-overlay" class="fixed inset-0 bg-black/60 z-[110] hidden opacity-0 transition-opacity duration-300" onclick="closeMobileMenu()"></div>
+<div id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-[85%] max-w-sm bg-saabuni-dark/95 backdrop-blur-2xl z-[111] shadow-2xl transform -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] flex flex-col overflow-y-auto">
+    <div class="flex justify-end p-6">
+        <button onclick="closeMobileMenu()" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-saabuni-salmon transition-colors" aria-label="Close Mobile Menu">
+            <span class="material-icons-round text-2xl">close</span>
+        </button>
+    </div>
+    
+    <!-- Mobile Search Bar -->
+    <div class="px-8 mt-2 relative z-50">
+        <span class="material-icons-round absolute left-12 top-[18px] text-gray-400 text-xl">search</span>
+        <input type="text" id="mobile-search-input" placeholder="Search products..." class="w-full bg-black/40 border border-white/10 text-white rounded-[12px] py-4 pl-12 pr-4 focus:outline-none focus:border-saabuni-salmon font-medium shadow-inner" autocomplete="off" aria-label="Search mobile">
+        <div id="mobile-search-suggestions" class="absolute top-full left-8 right-8 mt-2 bg-saabuni-cream border border-gray-200 rounded-xl overflow-hidden hidden z-50 max-h-60 overflow-y-auto shadow-2xl"></div>
+    </div>
+
+    <nav class="flex flex-col gap-6 px-8 mt-8" aria-label="Mobile Navigation Links">
+        <a href="index.html" class="text-3xl font-lexend font-bold text-white mobile-link hover:text-saabuni-salmon transition-colors">Home</a>
+        <a href="categories.html" class="text-3xl font-lexend font-bold text-white mobile-link hover:text-saabuni-salmon transition-colors">All Products</a>
+        <a href="about us.html" class="text-3xl font-lexend font-bold text-white mobile-link hover:text-saabuni-salmon transition-colors">About Us</a>
+        <a href="contact us.html" class="text-3xl font-lexend font-bold text-white mobile-link hover:text-saabuni-salmon transition-colors">Contact Us</a>
+    </nav>
+
+    <!-- Mobile Brand Categories -->
+    <div class="px-8 mt-8">
+        <h4 class="text-xs text-gray-500 uppercase tracking-widest font-bold mb-4">Shop By Category</h4>
+        <div id="mobile-menu-categories" class="flex flex-wrap gap-2.5">
+            <!-- Injected via JS -->
+        </div>
+    </div>
+    
+    <!-- Contact Area -->
+    <div class="mt-auto p-8 border-t border-white/10">
+        <div class="mb-2 space-y-4">
+            <a href="tel:+94700000000" class="flex items-center gap-4 text-white hover:text-saabuni-salmon transition-colors">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><span class="material-icons-round text-xl">call</span></div>
+                <span class="font-bold tracking-wider">Call Us</span>
+            </a>
+            <a href="https://wa.me/94700000000" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 text-white hover:text-green-500 transition-colors">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><span class="material-icons-round text-xl">chat</span></div>
+                <span class="font-bold tracking-wider text-sm">WhatsApp</span>
+            </a>
+        </div>
+    </div>
+</div>
+<!-- END: Mobile Menu Sidebar -->
+
+<!-- BEGIN: Hero Section -->
+<section class="relative h-[85vh] lg:h-screen flex items-center justify-center text-center text-white overflow-hidden w-full group">
+    <div id="hero-video-slider" class="absolute inset-0 w-full h-full z-0 bg-saabuni-dark">
+        <!-- Video 1 -->
+        <video autoplay loop muted playsinline poster="images/hero-poster.webp" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100">
+            <source src="hero.mp4" type="video/mp4">
+        </video>
+        <!-- Video 2 -->
+        <video preload="none" loop muted playsinline class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0">
+            <source src="hero1.mp4" type="video/mp4">
+        </video>
+        <!-- Video 3 -->
+        <video preload="none" loop muted playsinline class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0">
+            <source src="hero2.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="relative z-10 hero-overlay w-full h-full flex flex-col items-center justify-center px-4">
+        <p class="uppercase tracking-[0.3em] text-sm mb-4 font-bold mt-10">Bath like a queen</p>
+        
+        <!-- Cinematic Animated Text Container for Hero -->
+        <div class="min-h-[140px] md:min-h-[200px] flex items-center justify-center w-full mb-8">
+            <h2 id="hero-animated-text" aria-live="polite" class="font-outfit font-semibold text-5xl md:text-7xl lg:text-8xl leading-tight tracking-tight drop-shadow-lg flex flex-col items-center text-center w-full" style="perspective: 1000px;">
+                <!-- JS Injected Cinematic Text -->
+            </h2>
+        </div>
+
+        <a class="bg-saabuni-salmon hover:bg-opacity-90 text-white px-8 py-4 uppercase tracking-widest font-bold text-sm btn-transition shadow-lg mt-16 md:mt-24" href="#collections-section">
+            Explore Collection
+        </a>
+    </div>
+
+    <!-- Advanced Video Navigation Dots -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 flex items-center space-x-3">
+        <button class="hero-dot w-8 h-2 rounded-full bg-white transition-all duration-500 hover:scale-110 shadow-lg focus:outline-none" onclick="setHeroVideo(0)" aria-label="Show video 1"></button>
+        <button class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/90 transition-all duration-500 hover:scale-110 shadow-lg focus:outline-none" onclick="setHeroVideo(1)" aria-label="Show video 2"></button>
+        <button class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/90 transition-all duration-500 hover:scale-110 shadow-lg focus:outline-none" onclick="setHeroVideo(2)" aria-label="Show video 3"></button>
+    </div>
+</section>
+<!-- END: Hero Section -->
+
+<!-- BEGIN: Advanced International Shipping Marquee -->
+<section class="bg-white py-6 md:py-8 border-b border-gray-100 w-full overflow-hidden flex flex-col items-center gap-4 shadow-sm">
+    <div class="w-full max-w-[1400px] px-4 md:px-8 flex items-center justify-between z-10">
+        <div class="text-left shrink-0">
+            <p class="text-[10px] text-saabuni-salmon uppercase tracking-[0.2em] font-bold font-lexend mb-1">Worldwide Delivery</p>
+            <h3 class="text-sm md:text-base font-bold text-saabuni-dark">We proudly ship globally</h3>
+        </div>
+        <a href="contact us.html" class="text-[10px] bg-saabuni-salmon text-white hover:bg-saabuni-dark font-bold uppercase tracking-wider px-4 py-2 rounded-sm transition-colors shadow-sm whitespace-nowrap shrink-0">
+            Contact Us
+        </a>
+    </div>
+    
+    <!-- Infinite Scrolling Flags (Marquee) - Optimized to never wrap/overlap -->
+    <div class="relative w-full flex flex-nowrap overflow-hidden mt-2 border-t border-gray-50 pt-4 md:pt-6 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
+        <!-- Duplicate fading edges for a cleaner look -->
+        <div class="absolute left-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-8 md:w-16 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+
+        <!-- Slider 1 -->
+        <div class="flex shrink-0 w-max animate-infinite-scroll items-center gap-8 md:gap-12 pr-8 md:pr-12">
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/us.png" alt="miss piumi shipping to USA" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">USA</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/gb.png" alt="miss piumi shipping to UK" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">UK</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/fr.png" alt="miss piumi shipping to France" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">France</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/de.png" alt="miss piumi shipping to Germany" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Germany</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/it.png" alt="miss piumi shipping to Italy" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Italy</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/es.png" alt="miss piumi shipping to Spain" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Spain</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/nl.png" alt="Netherlands" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Netherlands</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/se.png" alt="Sweden" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Sweden</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/ch.png" alt="Switzerland" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Switzerland</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/no.png" alt="Norway" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Norway</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/dk.png" alt="Denmark" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Denmark</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/be.png" alt="Belgium" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Belgium</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/at.png" alt="Austria" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Austria</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/pt.png" alt="Portugal" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Portugal</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/ie.png" alt="Ireland" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Ireland</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/gr.png" alt="Greece" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Greece</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/pl.png" alt="Poland" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Poland</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/fi.png" alt="Finland" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Finland</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/ae.png" alt="miss piumi shipping to UAE" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">UAE</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/qa.png" alt="miss piumi shipping to Qatar" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Qatar</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/kw.png" alt="miss piumi shipping to Kuwait" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Kuwait</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/il.png" alt="Israel" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Israel</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/cy.png" alt="Cyprus" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Cyprus</span></div>
+            <!-- New Countries -->
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/jp.png" alt="Japan" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Japan</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/in.png" alt="India" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">India</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/th.png" alt="Thailand" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Thailand</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/au.png" alt="Australia" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Australia</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/sa.png" alt="Saudi Arabia" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Saudi Arabia</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/jo.png" alt="Jordan" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Jordan</span></div>
+        </div>
+        <!-- Slider 2 (Duplicate for seamless scrolling) -->
+        <div class="flex shrink-0 w-max animate-infinite-scroll items-center gap-8 md:gap-12 pr-8 md:pr-12" aria-hidden="true">
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/us.png" alt="USA" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">USA</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/gb.png" alt="UK" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">UK</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/fr.png" alt="France" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">France</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/de.png" alt="Germany" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Germany</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/it.png" alt="Italy" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Italy</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/es.png" alt="Spain" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Spain</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/nl.png" alt="Netherlands" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Netherlands</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/se.png" alt="Sweden" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Sweden</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/ch.png" alt="Switzerland" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Switzerland</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/no.png" alt="Norway" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Norway</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/dk.png" alt="Denmark" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Denmark</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/be.png" alt="Belgium" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Belgium</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/at.png" alt="Austria" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Austria</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/pt.png" alt="Portugal" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Portugal</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/ie.png" alt="Ireland" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Ireland</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/gr.png" alt="Greece" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Greece</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/pl.png" alt="Poland" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Poland</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/fi.png" alt="Finland" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Finland</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/ae.png" alt="UAE" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">UAE</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/qa.png" alt="Qatar" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Qatar</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/kw.png" alt="Kuwait" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Kuwait</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/il.png" alt="Israel" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Israel</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/cy.png" alt="Cyprus" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Cyprus</span></div>
+            <!-- New Countries -->
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/jp.png" alt="Japan" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Japan</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/in.png" alt="India" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">India</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/th.png" alt="Thailand" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Thailand</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/au.png" alt="Australia" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Australia</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/sa.png" alt="Saudi Arabia" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Saudi Arabia</span></div>
+            <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity cursor-default shrink-0"><img src="https://flagcdn.com/w40/jo.png" alt="Jordan" class="w-7 h-5 object-cover rounded shadow-sm border border-gray-200 shrink-0"><span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">Jordan</span></div>
+        </div>
+    </div>
+</section>
+<!-- END: Compact International Shipping Section -->
+
+<!-- BEGIN: Why Choose Our Product (Liquid Blur Design) -->
+<section class="relative py-12 md:py-24 w-full overflow-hidden bg-saabuni-cream flex items-center justify-center">
+    <!-- Video Background (Herbal elements) -->
+    <video data-scroll-video preload="none" loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+        <source data-src="herbal.mp4" type="video/mp4">
+    </video>
+    
+    <!-- Subtle Dark Overlay to let video pop slightly while enhancing the foreground glass -->
+    <div class="absolute inset-0 bg-black/10 z-10"></div>
+    
+    <!-- Floating Liquid Blur Box (iOS Style Glassmorphism) -->
+    <div class="relative z-20 w-[92%] max-w-5xl bg-white/30 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_32px_0_rgba(0,0,0,0.15)] rounded-none p-8 md:p-12 flex flex-col items-center justify-center text-center border border-white/50">
+        <p class="text-saabuni-salmon uppercase tracking-[0.3em] text-[10px] md:text-xs font-bold mb-4 font-lexend drop-shadow-sm">The miss piumi Promise</p>
+        
+        <!-- Cinematic Animated Text Container -->
+        <div class="min-h-[80px] md:min-h-[110px] flex items-center justify-center w-full">
+            <h3 id="why-choose-animated-text" aria-live="polite" class="font-outfit font-semibold text-3xl md:text-5xl leading-tight tracking-tight drop-shadow-sm flex flex-col items-center text-center w-full" style="perspective: 1000px;">
+                <!-- JS Injected Cinematic Text -->
+            </h3>
+        </div>
+        
+        <!-- Premium Text Badges (No icons, elegant typography) -->
+        <div class="flex flex-wrap justify-center items-center gap-3 md:gap-6 mt-2 md:mt-4">
+            <span class="text-gray-800 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] drop-shadow-sm">100% Organic</span>
+            <span class="text-saabuni-salmon/50 text-lg hidden sm:block">•</span>
+            <span class="text-gray-800 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] drop-shadow-sm">Cruelty Free</span>
+            <span class="text-saabuni-salmon/50 text-lg hidden sm:block">•</span>
+            <span class="text-gray-800 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] drop-shadow-sm">Visible Results</span>
+        </div>
+
+        <!-- Botanical Dividers & Title -->
+        <div class="w-full flex items-center justify-center gap-4 mt-10 md:mt-12 mb-6">
+            <div class="h-[1px] flex-grow bg-gradient-to-r from-transparent to-saabuni-salmon/50 max-w-[150px]"></div>
+            <span class="material-icons-round text-emerald-700 text-lg opacity-80">spa</span>
+            <div class="h-[1px] flex-grow bg-gradient-to-l from-transparent to-saabuni-salmon/50 max-w-[150px]"></div>
+        </div>
+        <p class="text-emerald-900 text-[9px] md:text-[10px] font-bold uppercase tracking-[0.3em] mb-6 drop-shadow-sm">
+            Infused With 19+ Pure Ayurvedic Ingredients
+        </p>
+        
+        <!-- Herbal Ingredients Scrolling Marquee (Compact Botanical Style) -->
+        <div class="relative w-full flex flex-nowrap overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_2%,black_98%,transparent)] py-2">
+            <!-- Slider 1 -->
+            <div class="flex shrink-0 w-max animate-infinite-scroll items-center gap-3 pr-3">
+                <!-- Compact Cards -->
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කිකිරින්දිය</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Balloon Vine <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Cardiospermum halicacabum)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">නිල්අවරිය</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Butterfly Pea <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Clitoria ternatea)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">සැවැන්දරා</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Vetiver <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Vetiveria zizanioides)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">අරුද කොළ</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Adhatoda <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Justicia adhatoda)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">හාතවාරිය</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Wild Asparagus <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Asparagus racemosus)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">මුකුනු වැන්න</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Gotu Kola <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Centella asiatica)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">මුල් ගොටුකොල</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Gotu Kola Root <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Centella asiatica)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">වෙද උදුපියලිය</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Country Borage <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Plectranthus amboinicus)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">මරතොන්ඩි</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Pongam Tree <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Pongamia pinnata)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">බෙලි කොළ</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Bael Leaves <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Aegle marmelos)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">බෙහෙත් නෙල්ලි</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Amla <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Phyllanthus emblica)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">රතු ලූනු</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Red Onion <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Allium cepa)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කහ</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Turmeric <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Curcuma longa)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">වෙරළු කොළ</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Ceylon Olive <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Elaeocarpus serratus)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කොහොඹ</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Neem <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Azadirachta indica)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කුඹුක් දළු</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Ironwood <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Terminalia arjuna)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කරපිංචා</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Curry Leaves <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Murraya koenigii)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කොමාරිකා</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Aloe Vera <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Aloe barbadensis miller)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">ඇත්නොර</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Castor Plant <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Ricinus communis)</span></span>
+                </div>
+            </div>
+            <!-- Slider 2 (Duplicate for seamless scrolling) -->
+            <div class="flex shrink-0 w-max animate-[infinite-scroll_120s_linear_infinite] items-center gap-3 pr-3" aria-hidden="true">
+                <!-- Compact Cards -->
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කිකිරින්දිය</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Balloon Vine <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Cardiospermum halicacabum)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">නිල්අවරිය</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Butterfly Pea <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Clitoria ternatea)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">සැවැන්දරා</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Vetiver <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Vetiveria zizanioides)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">අරුද කොළ</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Adhatoda <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Justicia adhatoda)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">හාතවාරිය</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Wild Asparagus <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Asparagus racemosus)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">මුකුනු වැන්න</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Gotu Kola <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Centella asiatica)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">මුල් ගොටුකොල</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Gotu Kola Root <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Centella asiatica)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">වෙද උදුපියලිය</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Country Borage <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Plectranthus amboinicus)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">මරතොන්ඩි</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Pongam Tree <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Pongamia pinnata)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">බෙලි කොළ</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Bael Leaves <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Aegle marmelos)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">බෙහෙත් නෙල්ලි</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Amla <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Phyllanthus emblica)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">රතු ලූනු</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Red Onion <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Allium cepa)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කහ</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Turmeric <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Curcuma longa)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">වෙරළු කොළ</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Ceylon Olive <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Elaeocarpus serratus)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කොහොඹ</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Neem <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Azadirachta indica)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කුඹුක් දළු</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Ironwood <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Terminalia arjuna)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කරපිංචා</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Curry Leaves <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Murraya koenigii)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">කොමාරිකා</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Aloe Vera <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Aloe barbadensis miller)</span></span>
+                </div>
+                <div class="bg-white/60 backdrop-blur-md border border-white/40 px-3 md:px-4 py-1.5 md:py-2 flex items-center gap-2 shadow-sm transition-transform duration-300 hover:-translate-y-1 cursor-default rounded-none shrink-0">
+                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></div>
+                    <span class="text-saabuni-dark font-bold text-[10px] md:text-[11px] font-sans tracking-wide whitespace-nowrap">ඇත්නොර</span>
+                    <div class="w-[1px] h-3 bg-gray-400/30 mx-0.5 shrink-0"></div>
+                    <span class="text-emerald-800/90 text-[8px] md:text-[9px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">Castor Plant <span class="italic normal-case tracking-normal text-saabuni-dark/60 ml-0.5">(Ricinus communis)</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END: Why Choose Our Product -->
+
+<!-- BEGIN: Main Collections Grid (Fixed Alignment & Full Bleed Layout) -->
+<main id="collections-section" class="w-full pt-20 pb-12 bg-saabuni-cream relative overflow-hidden">
+    
+    <div class="text-center mb-8 px-4 max-w-[1400px] mx-auto">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-saabuni-dark mb-2">Our Collections</h2>
+        <p class="text-gray-500 font-medium md:text-lg">Find the perfect ritual for your skin</p>
+    </div>
+
+    <!-- Advanced Live Search Bar (Box Type) -->
+    <div class="max-w-2xl mx-auto mb-16 px-4 relative">
+        <div class="relative flex items-center w-full h-14 rounded-none shadow-sm bg-white border-2 border-gray-200 overflow-hidden focus-within:border-saabuni-salmon transition-colors">
+            <div class="grid place-items-center h-full w-14 text-gray-400">
+                <span class="material-icons-round text-2xl">search</span>
+            </div>
+            <input type="text" id="main-search-input" class="peer h-full w-full outline-none text-base text-gray-700 pr-4 bg-transparent border-none focus:ring-0" placeholder="Search luxury skincare, oils, masks..." autocomplete="off" aria-label="Search all products" />
+        </div>
+        <!-- Live Search Suggestions Dropdown -->
+        <div id="main-search-suggestions" class="absolute z-[60] left-4 right-4 bg-saabuni-cream mt-1 rounded-none shadow-xl border border-gray-200 overflow-hidden hidden max-h-[400px] overflow-y-auto divide-y divide-gray-100">
+            <!-- Results injected here via JS -->
+        </div>
+    </div>
+
+    <!-- Product Slider with Advanced Skeleton Loader (Fixed Alignments) -->
+    <div class="relative w-full group max-w-[1400px] mx-auto">
+        <button onclick="scrollMainSlider(-1)" class="hidden lg:flex absolute -left-4 top-[35%] -translate-y-1/2 z-10 w-16 h-16 bg-white border border-gray-200 rounded-full shadow-2xl items-center justify-center text-gray-600 hover:text-saabuni-salmon hover:border-saabuni-salmon transition-all opacity-0 group-hover:opacity-100" aria-label="Scroll left">
+            <span class="material-icons-round text-4xl">chevron_left</span>
+        </button>
+
+        <div id="main-product-grid" class="flex flex-nowrap overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-4 md:gap-6 pb-8 scroll-smooth px-4 md:px-8 scroll-pl-4 md:scroll-pl-8 w-full items-stretch justify-start">
+            <!-- Skeletons (Bigger on mobile) -->
+            <div class="flex-shrink-0 w-[65vw] sm:w-[45vw] md:w-[30vw] lg:w-[22vw] snap-start flex flex-col items-center animate-pulse"><div class="w-full aspect-[3/4] bg-gray-200 mb-3 md:mb-4 rounded-sm"></div><div class="w-1/3 h-2 md:h-3 bg-gray-200 mb-1"></div><div class="w-3/4 h-3 md:h-4 bg-gray-300 mb-2 mt-0.5"></div><div class="w-1/4 h-3 md:h-4 bg-gray-200 mt-0.5"></div></div>
+            <div class="flex-shrink-0 w-[65vw] sm:w-[45vw] md:w-[30vw] lg:w-[22vw] snap-start flex flex-col items-center animate-pulse"><div class="w-full aspect-[3/4] bg-gray-200 mb-3 md:mb-4 rounded-sm"></div><div class="w-1/3 h-2 md:h-3 bg-gray-200 mb-1"></div><div class="w-3/4 h-3 md:h-4 bg-gray-300 mb-2 mt-0.5"></div><div class="w-1/4 h-3 md:h-4 bg-gray-200 mt-0.5"></div></div>
+            <div class="flex-shrink-0 w-[65vw] sm:w-[45vw] md:w-[30vw] lg:w-[22vw] snap-start flex flex-col items-center animate-pulse"><div class="w-full aspect-[3/4] bg-gray-200 mb-3 md:mb-4 rounded-sm"></div><div class="w-1/3 h-2 md:h-3 bg-gray-200 mb-1"></div><div class="w-3/4 h-3 md:h-4 bg-gray-300 mb-2 mt-0.5"></div><div class="w-1/4 h-3 md:h-4 bg-gray-200 mt-0.5"></div></div>
+            <div class="flex-shrink-0 w-[65vw] sm:w-[45vw] md:w-[30vw] lg:w-[22vw] snap-start flex flex-col items-center animate-pulse hidden sm:flex"><div class="w-full aspect-[3/4] bg-gray-200 mb-3 md:mb-4 rounded-sm"></div><div class="w-1/3 h-2 md:h-3 bg-gray-200 mb-1"></div><div class="w-3/4 h-3 md:h-4 bg-gray-300 mb-2 mt-0.5"></div><div class="w-1/4 h-3 md:h-4 bg-gray-200 mt-0.5"></div></div>
+            <div class="flex-shrink-0 w-[65vw] sm:w-[45vw] md:w-[30vw] lg:w-[22vw] snap-start flex flex-col items-center animate-pulse hidden md:flex"><div class="w-full aspect-[3/4] bg-gray-200 mb-3 md:mb-4 rounded-sm"></div><div class="w-1/3 h-2 md:h-3 bg-gray-200 mb-1"></div><div class="w-3/4 h-3 md:h-4 bg-gray-300 mb-2 mt-0.5"></div><div class="w-1/4 h-3 md:h-4 bg-gray-200 mt-0.5"></div></div>
+        </div>
+
+        <button onclick="scrollMainSlider(1)" class="hidden lg:flex absolute -right-4 top-[35%] -translate-y-1/2 z-10 w-16 h-16 bg-white border border-gray-200 rounded-full shadow-2xl items-center justify-center text-gray-600 hover:text-saabuni-salmon hover:border-saabuni-salmon transition-all opacity-0 group-hover:opacity-100" aria-label="Scroll right">
+            <span class="material-icons-round text-4xl">chevron_right</span>
+        </button>
+    </div>
+
+    <div id="see-all-container" class="text-center mt-6 hidden">
+        <button id="see-all-btn" class="inline-block border-2 border-saabuni-dark text-saabuni-dark hover:bg-saabuni-salmon hover:text-white hover:border-saabuni-salmon px-10 py-3 uppercase tracking-widest font-bold text-sm transition-colors shadow-sm rounded-none">
+            See All Products
+        </button>
+    </div>
+</main>
+<!-- END: Main Collections Grid -->
+
+<!-- BEGIN: About Us Section (Hero Style) -->
+<section class="relative h-[450px] md:h-[650px] flex items-center justify-center text-center text-white overflow-hidden w-full bg-saabuni-dark">
+    <!-- Zoomed-in video to crop baked-in frames on mobile, normal cover on desktop -->
+    <video data-scroll-video preload="none" loop muted playsinline class="absolute inset-0 w-full h-full object-cover object-center scale-[1.35] md:scale-100 z-0 opacity-80 transition-transform duration-300">
+        <source data-src="story.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="relative z-10 hero-overlay w-full h-full flex flex-col items-center justify-between px-4 py-12">
+        <div class="flex-grow flex flex-col items-center justify-center mt-10 md:mt-16">
+            <p class="uppercase tracking-[0.3em] text-sm mb-4 font-bold text-pink-100">The journey of</p>
+            <h2 class="font-outfit font-semibold text-5xl md:text-7xl mb-4 drop-shadow-lg tracking-tight">Our Story</h2>
+            <p class="max-w-2xl text-sm md:text-base leading-relaxed font-medium text-gray-200">Discover the passion, pure ingredients, and ancient secrets that brought miss piumi to life.</p>
+        </div>
+        <a class="bg-saabuni-salmon hover:bg-opacity-90 text-white px-10 py-4 uppercase tracking-widest font-bold text-sm btn-transition shadow-2xl mt-auto relative z-30 rounded-none" href="about us.html">
+            Read Our Story
+        </a>
+    </div>
+</section>
+<!-- END: About Us Section -->
+
+<!-- BEGIN: Category Slider Section -->
+<section class="bg-saabuni-cream py-16 border-t border-gray-200 w-full overflow-hidden">
+    <div class="w-full max-w-[1400px] mx-auto">
+        
+        <div class="text-center md:text-left mb-8 flex flex-col md:flex-row justify-between items-center md:items-end gap-4 px-4 md:px-8">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold text-saabuni-dark mb-2">Shop By Category</h2>
+                <p class="text-gray-500 text-base md:text-lg">Slide to explore targeted solutions</p>
+            </div>
+        </div>
+
+        <div class="relative w-full mb-8">
+            <div id="category-filters" class="flex overflow-x-auto hide-scrollbar gap-3 pb-2 justify-start scroll-smooth px-4 md:px-8">
+                <!-- Filter buttons injected here -->
+            </div>
+        </div>
+
+        <div class="relative w-full group">
+            <button onclick="scrollCategorySlider(-1)" class="hidden lg:flex absolute -left-4 top-[35%] -translate-y-1/2 z-10 w-16 h-16 bg-white border border-gray-200 rounded-full shadow-2xl items-center justify-center text-gray-600 hover:text-saabuni-salmon hover:border-saabuni-salmon transition-all opacity-0 group-hover:opacity-100" aria-label="Scroll left">
+                <span class="material-icons-round text-4xl">chevron_left</span>
+            </button>
+
+            <!-- Fixed alignment and scroll layout for categories -->
+            <div id="slider-product-container" class="flex flex-col md:flex-row md:overflow-x-auto hide-scrollbar md:snap-x md:snap-mandatory gap-6 md:gap-6 md:pb-8 scroll-smooth px-4 md:px-8 md:scroll-pl-8 w-full items-stretch justify-start text-left">
+                <div class="w-full text-center py-10 text-gray-400">Select a category to view products.</div>
+            </div>
+
+            <button onclick="scrollCategorySlider(1)" class="hidden lg:flex absolute -right-4 top-[35%] -translate-y-1/2 z-10 w-16 h-16 bg-white border border-gray-200 rounded-full shadow-2xl items-center justify-center text-gray-600 hover:text-saabuni-salmon hover:border-saabuni-salmon transition-all opacity-0 group-hover:opacity-100" aria-label="Scroll right">
+                <span class="material-icons-round text-4xl">chevron_right</span>
+            </button>
+        </div>
+        <!-- Dynamic See All Button Container -->
+        <div id="category-see-all-container" class="w-full flex justify-center mt-4 md:mt-6 px-4 md:px-8"></div>
+    </div>
+</section>
+<!-- END: Category Slider Section -->
+
+<!-- BEGIN: About Ayurveda Section (Cinematic Text Style) -->
+<section class="w-full bg-saabuni-salmon text-white py-16 md:py-20 relative overflow-hidden">
+    <div class="max-w-[1000px] mx-auto px-4 sm:px-8 text-center flex flex-col items-center relative z-10">
+        
+        <p class="text-xs md:text-sm text-pink-100 uppercase tracking-widest font-bold mb-4 font-lexend">Ancient Wisdom</p>
+        
+        <!-- Subtle large quote mark graphic -->
+        <span class="text-6xl md:text-7xl text-pink-200 opacity-40 font-serif leading-none h-8 mb-6 select-none">"</span>
+        
+        <!-- Cinematic Animated Text Container -->
+        <div class="min-h-[120px] md:min-h-[160px] flex items-center justify-center w-full mb-8">
+            <h3 id="ayurveda-animated-text" aria-live="polite" class="text-xl md:text-3xl lg:text-4xl font-light leading-relaxed font-serif italic text-pink-50 flex flex-col items-center text-center w-full" style="perspective: 1000px;">
+                <!-- JS Injected Cinematic Text -->
+            </h3>
+        </div>
+        
+        <div class="w-16 h-px bg-pink-200 mb-8"></div>
+        
+        <a href="Ayurveda.html" class="inline-block border-2 border-white text-white hover:bg-white hover:text-saabuni-salmon px-10 py-3 uppercase tracking-widest font-bold text-sm transition-colors shadow-lg rounded-none mt-2">
+            Learn More
+        </a>
+        
+    </div>
+</section>
+<!-- END: About Ayurveda Section -->
+
+<!-- BEGIN: Main Footer (Salmon Version) -->
+<footer class="bg-[#fef4f3] text-saabuni-dark border-t-4 border-saabuni-salmon w-full relative flex flex-col">
+    <!-- Top Section -->
+    <div class="relative w-full pt-16 pb-12 px-4 md:px-8 lg:px-12 max-w-[1400px] mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
+            <div>
+                <div class="flex items-center mb-6">
+                    <img alt="miss piumi Luxury Skincare Logo" class="h-16 w-auto object-contain" src="logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                    <span style="display:none;" class="text-2xl font-bold tracking-tighter">miss piumi</span>
+                </div>
+                <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-6">Embracing the ancient wisdom of Ayurveda to bring you clean, effective, and soul-soothing self-care rituals. Explore the authentic piumi cream by Piumi Sirinayake.</p>
+                <div class="flex space-x-4">
+                    <a class="w-10 h-10 rounded-none bg-saabuni-salmon flex items-center justify-center hover:bg-saabuni-dark transition-colors text-white shadow-md" href="https://www.facebook.com/piumihansamali" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a class="w-10 h-10 rounded-none bg-saabuni-salmon flex items-center justify-center hover:bg-saabuni-dark transition-colors text-white shadow-md" href="https://www.instagram.com/piumihansamali" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <a class="w-10 h-10 rounded-none bg-saabuni-salmon flex items-center justify-center hover:bg-saabuni-dark transition-colors text-white shadow-md" href="https://www.tiktok.com/@piumi_srinayaka" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-sm md:text-base font-bold uppercase tracking-widest mb-6 text-saabuni-salmon">Explore</h4>
+                <ul class="space-y-3 text-sm md:text-base text-gray-600 font-medium">
+                    <li><a class="hover:text-saabuni-salmon transition-colors flex items-center gap-2" href="categories.html"><span class="material-icons-round text-[14px]">chevron_right</span> Shop All</a></li>
+                    <li><a class="hover:text-saabuni-salmon transition-colors flex items-center gap-2" href="about us.html"><span class="material-icons-round text-[14px]">chevron_right</span> Our Story</a></li>
+                    <li><a class="hover:text-saabuni-salmon transition-colors flex items-center gap-2" href="contact us.html"><span class="material-icons-round text-[14px]">chevron_right</span> Worldwide Delivery</a></li>
+                    <li><a class="hover:text-saabuni-salmon transition-colors flex items-center gap-2" href="#"><span class="material-icons-round text-[14px]">chevron_right</span> Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm md:text-base font-bold uppercase tracking-widest mb-6 text-saabuni-salmon">Newsletter</h4>
+                <p class="text-sm md:text-base text-gray-600 mb-4 font-medium">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                <form id="newsletter-form" class="flex flex-col space-y-3" onsubmit="handleNewsletterSubmit(event)">
+                    <input id="newsletter-email" class="bg-white border border-[#fbd4cf] p-4 text-sm md:text-base focus:border-saabuni-salmon outline-none text-saabuni-dark rounded-none placeholder-gray-400 shadow-sm" placeholder="Enter your email" type="email" aria-label="Enter your email address" required/>
+                    <button class="bg-saabuni-salmon text-white py-4 uppercase tracking-widest text-xs md:text-sm font-bold hover:bg-saabuni-dark transition-colors rounded-none shadow-md" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="w-full bg-[#fef4f3] relative z-20 border-t border-[#fbd4cf] py-8 px-4 flex flex-col items-center text-xs md:text-sm text-gray-500 font-medium text-center">
+        <p class="mb-6">© 2026 miss piumi. All Rights Reserved.</p>
+        <div class="flex flex-col items-center justify-center gap-1.5 text-gray-600">
+            <div class="flex items-center justify-center gap-2">
+                <img src="hich.png" alt="Hich Web Logo" class="h-5 w-auto object-contain" onerror="this.style.display='none'">
+                <span>Design and developed by hich web</span>
+            </div>
+            <span>www.hich.it.com | 071-1112-115</span>
+        </div>
+    </div>
+</footer>
+
+<!-- PWA INSTALL TOAST POPUP (Slides down after 1s, Auto-closes after 5s) -->
+<div id="pwa-install-toast" class="fixed top-12 left-1/2 transform -translate-x-1/2 w-[95%] sm:w-auto max-w-sm bg-white border border-gray-100 px-4 py-3 rounded-none shadow-2xl z-[9999] flex items-center justify-between gap-3 transition-all duration-500 -translate-y-32 opacity-0 pointer-events-none">
+    <div class="flex items-center gap-3 flex-1 min-w-0">
+        <img src="icon.png" alt="App Icon" class="w-10 h-10 shrink-0 object-contain rounded-none" onerror="this.src='logo.png'">
+        <div class="flex flex-col flex-1 min-w-0">
+            <span class="text-sm font-bold text-saabuni-dark leading-tight truncate font-lexend">Install miss piumi</span>
+            <span class="text-[10px] text-gray-500 font-medium leading-tight truncate">Fast, native app experience</span>
+        </div>
+    </div>
+    <div class="flex items-center gap-2 pl-3 border-l border-gray-100 shrink-0">
+        <button id="pwa-install-btn" class="bg-saabuni-salmon text-white px-4 py-2 rounded-none text-xs font-bold shadow-md hover:bg-saabuni-dark transition-colors active:scale-95 flex items-center gap-1" aria-label="Install App">
+            Install <span id="pwa-countdown" class="bg-white/20 px-1.5 py-0.5 rounded-none text-[10px] font-mono leading-none ml-1">5s</span>
+        </button>
+        <button id="pwa-close-btn" class="w-8 h-8 flex items-center justify-center bg-gray-50 rounded-none text-gray-400 hover:bg-gray-200 transition-colors active:scale-95" aria-label="Dismiss">
+            <span class="material-icons-round text-lg">close</span>
+        </button>
+    </div>
+</div>
+
+<!-- GLOBAL CART SIDEBAR -->
+<div id="cart-sidebar-overlay" class="fixed inset-0 bg-black/60 z-[120] hidden opacity-0 transition-opacity duration-300" onclick="toggleCart(false)"></div>
+<div id="cart-sidebar" class="fixed top-0 right-0 bottom-0 w-[90%] max-w-md bg-white z-[121] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-saabuni-gray">
+        <h2 class="text-xl font-bold uppercase tracking-wider text-saabuni-dark flex items-center gap-2">
+            <span class="material-icons-round">shopping_bag</span> Your Cart
+        </h2>
+        <button onclick="toggleCart(false)" class="text-gray-500 hover:text-saabuni-salmon transition-colors p-1" aria-label="Close Cart"><span class="material-icons-round">close</span></button>
+    </div>
+    <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-6"></div>
+    <div class="p-6 border-t border-gray-100 bg-white shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.05)]">
+        <div class="flex justify-between font-bold text-xl mb-6 text-saabuni-dark"><span>Total:</span><span id="cart-total-price">LKR 0.00</span></div>
+        <button onclick="window.location.href='Checkout.html'" class="w-full bg-saabuni-salmon hover:bg-opacity-90 text-white py-4 font-bold uppercase tracking-wider transition-colors shadow-lg rounded-none">Checkout Now</button>
+    </div>
+</div>
+
+<!-- iOS Style Success Notification (Liquid Glassmorphism) -->
+<div id="ios-success-toast" class="fixed top-8 left-1/2 transform -translate-x-1/2 z-[10000] transition-all duration-500 cubic-bezier(0.32, 0.72, 0, 1) -translate-y-32 opacity-0 scale-95 pointer-events-none w-max max-w-[90vw]">
+    <!-- Content injected dynamically via showSuccessToast() -->
+</div>
+
+<script>
+    // GLOBALS
+    let currentHeroVidIndex = 0; 
+    let heroVideoInterval;
+    let allGlobalProducts = [];
+    let activeCategory = 'All';
+    let isCurrentlyMobile = window.innerWidth < 768;
+    let cart = JSON.parse(localStorage.getItem('misspiumi_cart')) || [];
+
+    window.addEventListener('resize', () => {
+        const isMobileNow = window.innerWidth < 768;
+        if (isMobileNow !== isCurrentlyMobile) {
+            isCurrentlyMobile = isMobileNow;
+            if (allGlobalProducts.length > 0) {
+                renderCategorySlider(activeCategory);
+            }
+        }
+    });
+
+
+    // --- SHARED SUCCESS TOAST (Redesigned Dark Mode without Cart Icon) ---
+    function showSuccessToast(title, message = '', icon = 'check') {
+        const toast = document.getElementById('ios-success-toast');
+        toast.innerHTML = `
+            <div class="bg-gray-900/95 backdrop-blur-3xl backdrop-saturate-200 border border-white/10 shadow-[0_20px_40px_0_rgba(0,0,0,0.4)] rounded-2xl px-5 py-4 flex items-center gap-4 min-w-[250px]">
+                <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center shrink-0 border border-green-500/30">
+                    <span class="material-icons-round text-green-400 text-xl">${icon}</span>
+                </div>
+                <div class="flex flex-col text-left">
+                    <span class="text-sm font-bold text-white leading-none">${title}</span>
+                    ${message ? `<span class="text-[11px] text-gray-300 font-medium mt-1.5 leading-tight">${message}</span>` : ''}
+                </div>
+            </div>
+        `;
+        
+        toast.classList.remove('-translate-y-24', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        
+        setTimeout(() => {
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('-translate-y-24', 'opacity-0');
+        }, 3000);
+    }
+
+    // --- NEWSLETTER LOGIC ---
+    function handleNewsletterSubmit(e) {
+        e.preventDefault();
+        const emailInput = document.getElementById('newsletter-email');
+        if(emailInput.value && emailInput.checkValidity()) {
+            emailInput.value = ''; 
+            showSuccessToast('Subscribed!', 'Check your inbox for updates.');
+        }
+    }
+
+    // --- PWA LOGIC ---
+    function initPWA() {
+        let deferredPrompt = null;
+        let countdownTimer;
+        let timeLeft = 5;
+        const toast = document.getElementById('pwa-install-toast');
+        const installBtn = document.getElementById('pwa-install-btn');
+        const closeBtn = document.getElementById('pwa-close-btn');
+        const countdownEl = document.getElementById('pwa-countdown');
+
+        const isIos = () => /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+        const isInStandaloneMode = () => ('standalone' in window.navigator) || window.matchMedia('(display-mode: standalone)').matches;
+
+        if (isInStandaloneMode()) return;
+
+        const showToast = (isIOSDevice = false) => {
+            if (!toast) return;
+            if (isIOSDevice && installBtn) {
+                installBtn.innerHTML = `<span class="material-icons-round text-sm">share</span> Guide`;
+                if(countdownEl) countdownEl.style.display = 'none';
+            } else {
+                timeLeft = 5;
+                if(countdownEl) {
+                    countdownEl.style.display = 'inline-block';
+                    countdownEl.innerText = timeLeft + 's';
+                }
+                clearInterval(countdownTimer);
+                countdownTimer = setInterval(() => {
+                    timeLeft--;
+                    if(countdownEl) countdownEl.innerText = timeLeft + 's';
+                    if(timeLeft <= 0) hideToast();
+                }, 1000);
+            }
+            toast.classList.remove('-translate-y-32', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+        };
+
+        const hideToast = () => {
+            clearInterval(countdownTimer);
+            if (toast) {
+                toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                toast.classList.add('-translate-y-32', 'opacity-0', 'pointer-events-none');
+            }
+        };
+
+        if (closeBtn) {
+             closeBtn.addEventListener('click', () => {
+                 sessionStorage.setItem('pwaPromptDismissed', 'true');
+                 hideToast();
+             });
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        if (!sessionStorage.getItem('pwaPromptDismissed')) {
+            setTimeout(() => { showToast(isIos()); }, 1000);
+        }
+
+        if (installBtn) {
+            installBtn.addEventListener('click', async () => {
+                if (isIos()) {
+                    alert("To install on iOS:\n1. Tap the Share icon at the bottom of Safari.\n2. Scroll down and select 'Add to Home Screen'.");
+                    hideToast();
+                    return;
+                }
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    console.log(`User response to the install prompt: ${outcome}`);
+                    deferredPrompt = null;
+                    hideToast();
+                } else {
+                    alert("To install this app natively:\n\nChrome/Edge (PC): Click the install icon (monitor with a downward arrow) located on the right side of your address bar.\n\nAndroid: Tap the browser menu (3 dots) and select 'Add to Home screen' or 'Install app'.");
+                    hideToast();
+                }
+            });
+        }
+
+        window.addEventListener('appinstalled', () => {
+            console.log('PWA successfully installed.');
+            hideToast();
+        });
+
+        try {
+            const manifest = {
+                "name": "miss piumi",
+                "short_name": "miss piumi",
+                "description": "Ayurvedic Luxury Skincare",
+                "start_url": window.location.href.split('?')[0],
+                "display": "standalone",
+                "background_color": "#ffffff",
+                "theme_color": "#eea2c0",
+                "icons": [
+                    { "src": new URL('icon.png', window.location.href).href, "sizes": "192x192", "type": "image/png" },
+                    { "src": new URL('icon.png', window.location.href).href, "sizes": "512x512", "type": "image/png" }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'});
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(link);
+
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    self.addEventListener('install', (e) => self.skipWaiting());
+                    self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+                    self.addEventListener('fetch', (e) => {
+                        e.respondWith(fetch(e.request).catch(() => new Response('Offline')));
+                    });
+                `;
+                const swBlob = new Blob([swCode], {type: 'application/javascript'});
+                navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(err => console.log('SW registration skipped or failed in sandbox.'));
+            }
+        } catch(e) { console.log("PWA config error", e); }
+    }
+
+    // --- MOBILE MENU LOGIC ---
+    function openMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('mobile-menu-overlay');
+        overlay.classList.remove('hidden'); void overlay.offsetWidth; 
+        overlay.classList.remove('opacity-0'); menu.classList.remove('-translate-x-full');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('mobile-menu-overlay');
+        overlay.classList.add('opacity-0'); menu.classList.add('-translate-x-full');
+        setTimeout(() => { overlay.classList.add('hidden'); document.body.style.overflow = ''; }, 300);
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll('.mobile-link').forEach(l => {
+            l.addEventListener('click', closeMobileMenu);
+        });
+        initPWA();
+    });
+
+    // --- CART LOGIC ---
+    function toggleCart(show) {
+        const sidebar = document.getElementById('cart-sidebar'); 
+        const overlay = document.getElementById('cart-sidebar-overlay');
+        if(show === true || sidebar.classList.contains('translate-x-full')) {
+            overlay.classList.remove('hidden'); void overlay.offsetWidth; 
+            overlay.classList.remove('opacity-0'); sidebar.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden'; updateCartUI();
+        } else { 
+            overlay.classList.add('opacity-0'); sidebar.classList.add('translate-x-full'); 
+            setTimeout(() => { overlay.classList.add('hidden'); document.body.style.overflow = ''; }, 300); 
+        }
+    }
+
+    function updateCartUI() {
+        const badge = document.getElementById('cart-badge'); 
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        if(badge) { badge.textContent = totalQty; badge.classList.toggle('hidden', totalQty === 0); }
+        const container = document.getElementById('cart-items-container'); 
+        const totalEl = document.getElementById('cart-total-price');
+        if(cart.length === 0) { 
+            container.innerHTML = '<div class="text-center text-gray-400 py-10 flex flex-col items-center"><span class="material-icons-round text-5xl mb-4 opacity-50">shopping_bag</span>Your cart is empty.</div>'; 
+            totalEl.textContent = 'LKR 0.00'; return; 
+        }
+        let cartTotalValue = 0;
+        container.innerHTML = cart.map((item, index) => {
+            cartTotalValue += item.price * item.qty;
+            return `
+            <div class="flex gap-4 border-b border-gray-100 pb-4">
+                <img data-store-image decoding="async" src="${escapeStoreText(getDriveImageUrl(item.image))}" alt="${escapeStoreText(item.name)}" class="w-20 h-20 object-cover bg-saabuni-gray rounded-none">
+                <div class="flex-grow flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-sm font-bold text-saabuni-dark leading-tight">${item.name}</h4>
+                        ${item.variant ? `<p class="text-xs text-gray-500 mt-0.5">Size: ${item.variant}</p>` : ''}
+                        <div class="text-saabuni-salmon font-bold text-sm mt-1">LKR ${item.price.toFixed(2)}</div>
+                    </div>
+                    <div class="flex items-center justify-between mt-2">
+                        <div class="flex items-center border border-gray-200 rounded-none overflow-hidden">
+                            <button onclick="updateCartQty(${index}, -1)" class="px-2 py-1 bg-gray-50 text-gray-500 hover:text-saabuni-salmon transition-colors" aria-label="Decrease Quantity">-</button>
+                            <span class="px-3 font-bold text-sm bg-white">${item.qty}</span>
+                            <button onclick="updateCartQty(${index}, 1)" class="px-2 py-1 bg-gray-50 text-gray-500 hover:text-saabuni-salmon transition-colors" aria-label="Increase Quantity">+</button>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 transition-colors" aria-label="Remove Item"><span class="material-icons-round text-lg">delete_outline</span></button>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+        totalEl.textContent = `LKR ${cartTotalValue.toFixed(2)}`;
+    }
+
+    function updateCartQty(index, delta) { cart[index].qty += delta; if(cart[index].qty <= 0) cart.splice(index, 1); localStorage.setItem('misspiumi_cart', JSON.stringify(cart)); updateCartUI(); }
+    function removeFromCart(index) { cart.splice(index, 1); localStorage.setItem('misspiumi_cart', JSON.stringify(cart)); updateCartUI(); }
+
+    // --- PRICE PARSER HELPER (Lowest Price Logic) ---
+    function extractPriceDetails(rawQuantities) {
+        let basePrice = 0, offerPrice = null, discountPercent = null;
+        try {
+            if (rawQuantities) {
+                let cleanJson = rawQuantities.replace(/'/g, '"');
+                const parsed = JSON.parse(cleanJson);
+                let items = Array.isArray(parsed) ? parsed : [parsed];
+                
+                let offerItems = items.filter(item => item.offer_price && item.offer_price.toString().trim() !== '');
+                let selectedItem;
+
+                if (offerItems.length > 0) {
+                    selectedItem = offerItems.reduce((min, item) => 
+                        parseFloat(item.offer_price) < parseFloat(min.offer_price) ? item : min
+                    );
+                } else {
+                    selectedItem = items.reduce((min, item) => 
+                        (parseFloat(item.price) || 0) < (parseFloat(min.price) || 0) ? item : min
+                    );
+                }
+
+                basePrice = parseFloat(selectedItem.price) || 0;
+                if(selectedItem.offer_price && selectedItem.offer_price.toString().trim() !== '') {
+                    offerPrice = parseFloat(selectedItem.offer_price);
+                    if (basePrice > 0 && offerPrice < basePrice) {
+                        discountPercent = Math.round(((basePrice - offerPrice) / basePrice) * 100);
+                    }
+                }
+            }
+        } catch (e) { basePrice = parseFloat(rawQuantities) || 0; }
+        return { basePrice, offerPrice, discountPercent };
+    }
+
+    // --- LIVE SEARCH LOGIC ---
+    function setupLiveSearch(inputId, suggestionsId) {
+        const input = document.getElementById(inputId);
+        const suggestions = document.getElementById(suggestionsId);
+        
+        if (!input || !suggestions) return;
+
+        input.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            if(query.length === 0) {
+                suggestions.classList.add('hidden');
+                return;
+            }
+            
+            const results = allGlobalProducts.filter(p => 
+                (p[3] && p[3].toLowerCase().includes(query)) || 
+                (p[2] && p[2].toLowerCase().includes(query))
+            ).slice(0, 5); 
+            
+            if(results.length === 0) {
+                suggestions.innerHTML = '<div class="p-5 text-center text-gray-500 text-sm font-medium">No products found for your search.</div>';
+                suggestions.classList.remove('hidden');
+                return;
+            }
+            
+            suggestions.innerHTML = results.map(row => {
+                const id = row[0];
+                const name = row[3];
+                const { basePrice, offerPrice } = extractPriceDetails(row[5]);
+                const priceToDisplay = offerPrice ? offerPrice : basePrice;
+                const img = catalogCover(row);
+                
+                return `
+                    <a href="product-details.html?id=${encodeURIComponent(id)}" class="flex items-center gap-4 p-4 hover:bg-[#fef4f3] transition-colors">
+                        <img alt="" data-store-image decoding="async" src="${escapeStoreText(img)}" class="w-12 h-12 object-cover rounded-none shadow-sm bg-gray-100"/>
+                        <div class="flex-grow">
+                            <h4 class="text-sm font-bold text-saabuni-dark line-clamp-1">${name}</h4>
+                            <div class="text-xs text-saabuni-salmon font-bold mt-0.5">LKR ${priceToDisplay.toFixed(2)}</div>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+            suggestions.classList.remove('hidden');
+        });
+        
+        document.addEventListener('click', (e) => {
+            if(!input.contains(e.target) && !suggestions.contains(e.target)) {
+                suggestions.classList.add('hidden');
+            }
+        });
+    }
+
+    // --- CINEMATIC TEXT ANIMATION LOGIC ---
+    function initCinematicText(containerId, contentSets, interval = 5500) {
+        let currentIndex = 0;
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        function animate() {
+            const existingChars = container.querySelectorAll('.char-span');
+            existingChars.forEach((span, i) => {
+                setTimeout(() => {
+                    span.classList.remove('active');
+                    span.classList.add('exit');
+                }, i * 15);
+            });
+
+            setTimeout(() => {
+                container.innerHTML = '';
+                const currentSet = contentSets[currentIndex];
+                let globalCount = 0;
+                
+                currentSet.lines.forEach((text, i) => {
+                    const lineWrapper = document.createElement('span');
+                    lineWrapper.className = currentSet.styles && currentSet.styles[i] ? currentSet.styles[i] : 'block';
+                    
+                    const chars = text.split('');
+                    chars.forEach((char) => {
+                        const span = document.createElement('span');
+                        span.textContent = char === ' ' ? '\u00A0' : char;
+                        span.className = 'char-span'; 
+                        lineWrapper.appendChild(span);
+                        
+                        setTimeout(() => {
+                            span.classList.add('active');
+                        }, globalCount * 30);
+                        
+                        globalCount++;
+                    });
+                    container.appendChild(lineWrapper);
+                });
+                
+                currentIndex = (currentIndex + 1) % contentSets.length;
+            }, existingChars.length > 0 ? 800 : 0);
+        }
+        
+        animate();
+        setInterval(animate, interval);
+    }
+
+    // --- HERO VIDEO SLIDER LOGIC ---
+    function nextHeroVideo() {
+        const heroVideos = document.querySelectorAll('#hero-video-slider video');
+        const heroDots = document.querySelectorAll('.hero-dot');
+        if (heroVideos.length === 0) return;
+
+        heroVideos[currentHeroVidIndex].pause();
+        heroVideos[currentHeroVidIndex].classList.remove('opacity-100');
+        heroVideos[currentHeroVidIndex].classList.add('opacity-0');
+        if(heroDots[currentHeroVidIndex]) {
+            heroDots[currentHeroVidIndex].classList.remove('w-8', 'bg-white');
+            heroDots[currentHeroVidIndex].classList.add('w-2', 'bg-white/40');
+        }
+        
+        currentHeroVidIndex = (currentHeroVidIndex + 1) % heroVideos.length;
+        
+        heroVideos[currentHeroVidIndex].classList.remove('opacity-0');
+        heroVideos[currentHeroVidIndex].play().catch(() => {});
+        heroVideos[currentHeroVidIndex].classList.add('opacity-100');
+        if(heroDots[currentHeroVidIndex]) {
+            heroDots[currentHeroVidIndex].classList.remove('w-2', 'bg-white/40');
+            heroDots[currentHeroVidIndex].classList.add('w-8', 'bg-white');
+        }
+    }
+
+    window.setHeroVideo = function(index) {
+        if (index === currentHeroVidIndex) return;
+        const heroVideos = document.querySelectorAll('#hero-video-slider video');
+        const heroDots = document.querySelectorAll('.hero-dot');
+        
+        clearInterval(heroVideoInterval);
+        
+        heroVideos[currentHeroVidIndex].pause();
+        heroVideos[currentHeroVidIndex].classList.remove('opacity-100');
+        heroVideos[currentHeroVidIndex].classList.add('opacity-0');
+        if(heroDots[currentHeroVidIndex]) {
+            heroDots[currentHeroVidIndex].classList.remove('w-8', 'bg-white');
+            heroDots[currentHeroVidIndex].classList.add('w-2', 'bg-white/40');
+        }
+        
+        currentHeroVidIndex = index;
+        
+        heroVideos[currentHeroVidIndex].classList.remove('opacity-0');
+        heroVideos[currentHeroVidIndex].play().catch(() => {});
+        heroVideos[currentHeroVidIndex].classList.add('opacity-100');
+        if(heroDots[currentHeroVidIndex]) {
+            heroDots[currentHeroVidIndex].classList.remove('w-2', 'bg-white/40');
+            heroDots[currentHeroVidIndex].classList.add('w-8', 'bg-white');
+        }
+        
+        heroVideoInterval = setInterval(nextHeroVideo, 6000);
+    };
+
+    // --- DATA FETCHING & RENDERING LOGIC ---
+    document.addEventListener("DOMContentLoaded", function() {
+        updateCartUI(); 
+
+        const heroVideos = document.querySelectorAll('#hero-video-slider video');
+        if (heroVideos.length > 0) {
+            heroVideoInterval = setInterval(nextHeroVideo, 6000);
+        }
+        
+        const sheetCsvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vShmBFmkeNGjB4UM9ejHofw5EVNsktT25Ri8_RPtdZhmarkZ9Rb4VVjwyrUud73_I2YPRK6qg4s_D8P/pub?output=csv";
+
+        Papa.parse(sheetCsvUrl, {
+            download: true,
+            header: false,
+            complete: function(results) {
+                allGlobalProducts = results.data.slice(1).filter(isPublicProduct);
+                
+                setupLiveSearch('main-search-input', 'main-search-suggestions');
+                setupLiveSearch('mobile-search-input', 'mobile-search-suggestions');
+
+                renderMainGrid();
+
+                const categories = [...new Set(allGlobalProducts.map(p => p[2] || 'Uncategorized').filter(c => c.trim() !== ''))];
+                renderCategoryFilters(categories);
+                
+                const mobileMenuCatContainer = document.getElementById('mobile-menu-categories');
+                if(mobileMenuCatContainer) {
+                    mobileMenuCatContainer.innerHTML = categories.map(cat => {
+                        const safeCatStr = encodeURIComponent(cat);
+                        return `<a href="categories.html?cat=${safeCatStr}" class="bg-white/10 text-white px-4 py-1.5 rounded-none text-[10px] font-bold uppercase tracking-wider border border-white/5 hover:bg-saabuni-salmon transition-colors">${cat}</a>`;
+                    }).join('');
+                }
+
+                renderCategorySlider('All');
+            },
+            error: function() {
+                document.getElementById('main-product-grid').innerHTML = '<div class="col-span-full w-full text-center text-red-500 py-10 font-bold">Failed to load products.</div>';
+            }
+        });
+
+        document.getElementById('see-all-btn').addEventListener('click', () => {
+            window.location.href = 'categories.html';
+        });
+
+        initCinematicText('ayurveda-animated-text', [
+            { lines: ["Ayurveda, the 5,000-year-old", '"Science of Life",'], styles: ["block", "block font-bold text-pink-100 mt-2"] },
+            { lines: ["teaches us that true beauty", "radiates from a perfect balance", "between mind, body, and spirit."], styles: ["block", "block font-bold text-pink-100 mt-2", "block mt-2"] },
+            { lines: ["It is more than just skincare;", "it is a lifestyle of harmony."], styles: ["block opacity-90", "block font-bold text-pink-100 mt-2"] },
+            { lines: ["Nourish your skin,", "Elevate your soul."], styles: ["block opacity-90", "block font-bold text-pink-100 mt-2"] },
+            { lines: ["Experience the pure essence", "of botanical luxury."], styles: ["block opacity-90", "block font-bold text-pink-100 mt-2"] }
+        ], 5500);
+
+        initCinematicText('hero-animated-text', [
+            { lines: ["miss piumi", "by Piumi Sirinayake"], styles: ["block", "block text-white mt-2 md:mt-4 text-xl md:text-4xl lg:text-5xl font-medium tracking-wide"] },
+            { lines: ["Embrace Pure", "Radiance"], styles: ["block", "block text-white mt-2 md:mt-4 text-xl md:text-4xl lg:text-5xl font-medium tracking-wide"] },
+            { lines: ["Awaken Your", "Natural Glow"], styles: ["block", "block text-white mt-2 md:mt-4 text-xl md:text-4xl lg:text-5xl font-medium tracking-wide"] }
+        ], 4000); 
+
+        initCinematicText('why-choose-animated-text', [
+            { lines: ["100% Pure", "Ayurvedic Magic"], styles: ["block text-saabuni-dark", "block text-saabuni-salmon mt-1 md:mt-2"] },
+            { lines: ["Handcrafted with", "Nature's Best Herbs"], styles: ["block text-saabuni-dark", "block text-saabuni-salmon mt-1 md:mt-2"] },
+            { lines: ["Transform Your skin and hair", "In Just Weeks"], styles: ["block text-saabuni-dark", "block text-saabuni-salmon mt-1 md:mt-2"] },
+            { lines: ["Ethically Sourced", "& Cruelty-Free"], styles: ["block text-saabuni-dark", "block text-saabuni-salmon mt-1 md:mt-2"] }
+        ], 5000);
+    });
+
+    // --- CARD BUILDER HELPER (SEO Optimized Alt Tags inserted) ---
+    function buildCardHtml(row, extraClasses = "") {
+        const id = row[0];
+        const cat = row[2] || 'Skincare';
+        const name = row[3];
+        const { basePrice, offerPrice, discountPercent } = extractPriceDetails(row[5]);
+        const image1 = catalogCover(row);
+        const detailUrl = `product-details.html?id=${encodeURIComponent(id)}`;
+
+        let priceHtml = offerPrice 
+            ? `<span class="text-saabuni-dark">LKR ${offerPrice.toFixed(2)}</span> <span class="line-through text-gray-400 ml-2">LKR ${basePrice.toFixed(2)}</span>` 
+            : `<span class="text-saabuni-dark">LKR ${basePrice.toFixed(2)}</span>`;
+            
+        let badgeHtml = discountPercent 
+            ? `<div class="absolute top-2 left-2 md:top-3 md:left-3 bg-red-600 text-white text-[12px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 shadow-md rounded-none z-10">-${discountPercent}%</div>` 
+            : (offerPrice ? `<div class="absolute top-2 left-2 md:top-3 md:left-3 bg-red-600 text-white text-[12px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 shadow-md rounded-none z-10">Sale</div>` : '');
+
+        let hasVariants = false;
+        try { if(row[5] && row[5].includes('{')) hasVariants = true; } catch(e){}
+        const buttonText = hasVariants ? 'Choose Options' : 'Add to Cart';
+
+        return `
+            <article class="group cursor-pointer flex flex-col bg-saabuni-cream pb-2 md:pb-0 ${extraClasses}" onclick="window.location.href='${detailUrl}'">
+                <div class="w-full aspect-[3/4] overflow-hidden relative rounded-none bg-gray-100">
+                    <img loading="lazy" data-store-image decoding="async" alt="${escapeStoreText(name)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${escapeStoreText(image1)}"/>
+                    ${badgeHtml}
+                    <!-- Desktop Hover Navigates to Product Page -->
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 w-[90%] opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block">
+                        <button class="w-full bg-white/90 backdrop-blur-sm text-black py-3 text-[10px] uppercase tracking-widest font-bold hover:bg-saabuni-salmon hover:text-white transition-colors rounded-none" onclick="event.stopPropagation(); window.location.href='${detailUrl}'">${buttonText}</button>
+                    </div>
+                </div>
+                <div class="mt-3 text-left md:text-center px-1 sm:px-2 flex flex-col flex-grow justify-between w-full">
+                    <div class="w-full flex flex-col md:items-center uppercase font-georama font-light gap-0.5">
+                        <p class="text-[11px] sm:text-[12px] text-gray-500 tracking-widest leading-none line-clamp-1">${cat}</p>
+                        <h3 class="text-[14px] sm:text-[15px] text-saabuni-dark font-medium leading-tight line-clamp-2"><a href="${detailUrl}" onclick="event.stopPropagation()">${escapeStoreText(name)}</a></h3>
+                        <div class="text-[13px] sm:text-[14px] leading-none flex md:justify-center items-center w-full mt-1">${priceHtml}</div>
+                    </div>
+                </div>
+            </article>
+        `;
+    }
+
+    // --- MAIN SLIDER FUNCTIONS ---
+    function renderMainGrid() {
+        const grid = document.getElementById('main-product-grid');
+        const seeAllContainer = document.getElementById('see-all-container');
+        grid.innerHTML = ''; 
+        if (allGlobalProducts.length === 0) return;
+        const mainGridLimit = 12;
+        const productsToDisplay = allGlobalProducts.slice(0, mainGridLimit);
+        productsToDisplay.forEach(row => {
+            grid.insertAdjacentHTML('beforeend', buildCardHtml(row, 'flex-shrink-0 w-[65vw] sm:w-[45vw] md:w-[30vw] lg:w-[22vw] snap-start'));
+        });
+        if (allGlobalProducts.length > mainGridLimit) {
+            seeAllContainer.classList.remove('hidden');
+        } else {
+            seeAllContainer.classList.add('hidden');
+        }
+    }
+
+    window.scrollMainSlider = function(direction) {
+        const slider = document.getElementById('main-product-grid');
+        if(slider) {
+            const scrollAmount = slider.clientWidth * 0.8;
+            slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+    }
+
+    // --- CATEGORY SLIDER CARD BUILDER ---
+    function buildCategoryCardHtml(row) {
+        const id = row[0];
+        const cat = row[2];
+        const name = row[3];
+        const { basePrice, offerPrice, discountPercent } = extractPriceDetails(row[5]);
+        const image1 = catalogCover(row);
+        const detailUrl = `product-details.html?id=${encodeURIComponent(id)}`;
+
+        let hasVariants = false;
+        try {
+            if(row[5] && row[5].includes('{')) hasVariants = true;
+        } catch(e){}
+
+        const buttonText = hasVariants ? 'SELECT OPTIONS' : 'ADD TO CART';
+
+        let priceHtmlMobile = offerPrice 
+            ? `<span class="text-gray-800">LKR ${offerPrice.toFixed(2)}</span> <span class="line-through text-gray-400 text-xs ml-1">LKR ${basePrice.toFixed(2)}</span>`
+            : `<span>LKR ${basePrice.toFixed(2)}</span>`;
+
+        let priceHtmlDesktop = offerPrice 
+            ? `<div class="flex items-center justify-center gap-2 w-full"><span class="text-saabuni-dark text-sm md:text-[15px]">LKR ${offerPrice.toFixed(2)}</span><span class="text-[10px] md:text-[11px] line-through text-gray-400">LKR ${basePrice.toFixed(2)}</span></div>` 
+            : `<span class="text-saabuni-dark text-sm md:text-[15px] w-full text-center block">LKR ${basePrice.toFixed(2)}</span>`;
+            
+        let badgeHtml = discountPercent 
+            ? `<div class="hidden md:block absolute top-2 left-2 md:top-3 md:left-3 bg-red-600 text-white text-[12px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 shadow-md rounded-none z-10">-${discountPercent}%</div>` 
+            : (offerPrice ? `<div class="hidden md:block absolute top-2 left-2 md:top-3 md:left-3 bg-red-600 text-white text-[12px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 shadow-md rounded-none z-10">Sale</div>` : '');
+
+        return `
+            <article class="group cursor-pointer bg-saabuni-cream md:bg-transparent md:pb-0 flex flex-row md:flex-col items-stretch md:items-center hover:md:-translate-y-2 transition-transform duration-300 gap-4 md:gap-0 w-full md:w-[24vw] lg:w-[23vw] flex-shrink-0 md:snap-start border-b border-gray-100 md:border-none pb-4 md:pb-0 rounded-none" onclick="window.location.href='${detailUrl}'">
+                <div class="w-32 h-32 md:w-full md:h-auto md:aspect-square flex-shrink-0 bg-saabuni-gray flex items-center justify-center md:mb-4 overflow-hidden relative shadow-sm rounded-none">
+                    <img loading="lazy" data-store-image decoding="async" alt="${escapeStoreText(name)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${escapeStoreText(image1)}"/>
+                    ${badgeHtml}
+                    <!-- Desktop Hover Reveal Navigates to details directly -->
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 w-[90%] opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block">
+                        <button class="w-full bg-white/90 backdrop-blur-sm text-black py-3 text-[10px] uppercase tracking-widest font-bold hover:bg-saabuni-salmon hover:text-white transition-colors rounded-none" onclick="event.stopPropagation(); window.location.href='${detailUrl}'">View Details</button>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-between py-1 md:py-0 md:px-2 w-full text-left md:text-center flex-grow">
+                    <div class="flex flex-col md:items-center w-full uppercase font-georama font-light gap-0.5">
+                        <p class="md:hidden text-[10px] text-gray-500 tracking-widest leading-none mt-1">${cat || 'Skincare'}</p>
+                        <h3 class="md:hidden text-[13px] font-medium text-gray-800 leading-tight"><a href="${detailUrl}" onclick="event.stopPropagation()">${escapeStoreText(name)}</a></h3>
+                        <div class="md:hidden text-[12px] text-gray-600 leading-none mb-1">${priceHtmlMobile}</div>
+                        
+                        <p class="hidden md:block text-[11px] md:text-[12px] text-gray-500 tracking-widest leading-none line-clamp-1">${cat || 'Skincare'}</p>
+                        <h3 class="hidden md:block text-[14px] sm:text-[15px] text-saabuni-dark font-medium leading-tight group-hover:text-saabuni-salmon transition-colors line-clamp-2"><a href="${detailUrl}" onclick="event.stopPropagation()">${escapeStoreText(name)}</a></h3>
+                        <div class="hidden md:flex w-full justify-center leading-none mt-1">${priceHtmlDesktop}</div>
+                    </div>
+                    <!-- Compact Text See Details Button for Mobile under the price -->
+                    <button class="md:hidden inline-flex items-center justify-center w-max mt-1.5 bg-transparent text-gray-600 hover:text-saabuni-salmon text-[9px] uppercase tracking-widest py-1 transition-colors border-b border-gray-300 hover:border-saabuni-salmon" onclick="event.stopPropagation(); window.location.href='${detailUrl}'">
+                        ${buttonText}
+                    </button>
+                </div>
+            </article>
+        `;
+    }
+
+    // --- CATEGORY SLIDER FUNCTIONS ---
+    function renderCategoryFilters(categories) {
+        const filterContainer = document.getElementById('category-filters');
+        let html = `<button onclick="filterSlider('All', this)" class="slider-cat-btn whitespace-nowrap px-6 py-3 md:px-8 md:py-4 border-2 border-saabuni-salmon bg-saabuni-salmon text-white text-xs md:text-sm font-bold uppercase tracking-widest transition-colors shadow-sm rounded-none">All</button>`;
+        
+        categories.forEach(cat => {
+            const safeCatStr = cat.replace(/'/g, "\\'");
+            html += `<button onclick="filterSlider('${safeCatStr}', this)" class="slider-cat-btn whitespace-nowrap px-6 py-3 md:px-8 md:py-4 border-2 border-gray-200 bg-white text-gray-600 hover:border-saabuni-salmon hover:text-saabuni-salmon text-xs md:text-sm font-bold uppercase tracking-widest transition-colors rounded-none">${cat}</button>`;
+        });
+        
+        filterContainer.innerHTML = html;
+    }
+
+    window.filterSlider = function(category, btnElement) {
+        activeCategory = category;
+        document.querySelectorAll('.slider-cat-btn').forEach(btn => {
+            btn.className = "slider-cat-btn whitespace-nowrap px-6 py-3 md:px-8 md:py-4 border-2 border-gray-200 bg-white text-gray-600 hover:border-saabuni-salmon hover:text-saabuni-salmon text-xs md:text-sm font-bold uppercase tracking-widest transition-colors rounded-none";
+        });
+        btnElement.className = "slider-cat-btn whitespace-nowrap px-6 py-3 md:px-8 md:py-4 border-2 border-saabuni-salmon bg-saabuni-salmon text-white text-xs md:text-sm font-bold uppercase tracking-widest transition-colors shadow-sm rounded-none";
+        renderCategorySlider(category);
+    }
+
+    function renderCategorySlider(category) {
+        const sliderContainer = document.getElementById('slider-product-container');
+        const seeAllContainer = document.getElementById('category-see-all-container');
+        sliderContainer.innerHTML = '';
+        if(seeAllContainer) seeAllContainer.innerHTML = '';
+        
+        let sliderProducts = category === 'All' ? [...allGlobalProducts] : allGlobalProducts.filter(p => (p[2] || 'Uncategorized') === category);
+
+        if (sliderProducts.length === 0) {
+            sliderContainer.innerHTML = '<div class="w-full text-center py-10 text-gray-400 font-medium md:text-lg">No products found in this category.</div>';
+            return;
+        }
+
+        const limit = isCurrentlyMobile ? 3 : 5;
+        const limitedProducts = sliderProducts.slice(0, limit);
+
+        limitedProducts.forEach(row => {
+            if (row[0]) sliderContainer.insertAdjacentHTML('beforeend', buildCategoryCardHtml(row));
+        });
+        
+        if (seeAllContainer) {
+            const catUrl = category === 'All' ? 'categories.html' : `categories.html?cat=${encodeURIComponent(category)}`;
+            const btnText = isCurrentlyMobile ? `See More` : `See All ${category === 'All' ? 'Products' : category}`;
+            seeAllContainer.innerHTML = `
+                <button onclick="window.location.href='${catUrl}'" class="inline-block border-2 border-saabuni-salmon text-saabuni-salmon hover:bg-saabuni-salmon hover:text-white px-10 py-3 uppercase tracking-widest font-bold text-sm transition-colors shadow-sm rounded-none mt-2 md:mt-4 ${isCurrentlyMobile ? 'w-full' : ''}">
+                    ${btnText}
+                </button>
+            `;
+        }
+        sliderContainer.scrollTo({left: 0, behavior: 'smooth'});
+    }
+
+    window.scrollCategorySlider = function(direction) {
+        const slider = document.getElementById('slider-product-container');
+        if(slider) {
+            const scrollAmount = slider.clientWidth * 0.8;
+            slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+    }
+</script>
+</body>
+</html>

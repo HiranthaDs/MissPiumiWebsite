@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <link rel="stylesheet" href="storefront.css">
+    <script src="storefront.js" defer></script>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="theme-color" content="#eea2c0"/>
+    
+    <!-- Advanced SEO Tags -->
+    <title>Herbal Care Product Details | miss piumi</title>
+    <meta name="twitter:card" content="summary"/>
+    <meta name="description" content="View directions, available sizes and prices for miss piumi herbal hair and skin care products."/>
+    <meta name="author" content="Piumi Sirinayake"/>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    
+    <!-- Open Graph / Social Sharing Tags -->
+    <meta property="og:title" content="Herbal Care Product Details | miss piumi"/>
+    <meta property="og:description" content="View directions, available sizes and prices for miss piumi herbal hair and skin care products."/>
+    <meta property="og:image" content="https://misspiumi.com/logo.png"/>
+    <meta property="og:site_name" content="miss piumi"/>
+    <meta property="og:type" content="product"/>
+    <meta property="og:locale" content="en_US"/>
+
+    <!-- PWA Icons -->
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <!-- PapaParse for CSV parsing -->
+    <script src="vendor/papaparse-5.4.1.min.js"></script>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <!-- Google Fonts & Material Icons -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Georama:wght@300&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: { 
+                    colors: { 
+                        'saabuni-salmon': '#eea2c0',
+                        'saabuni-yellow': '#ffc133',
+                        'saabuni-dark': '#1a1a1a',
+                        'saabuni-gray': '#f4f4f4',
+                        'saabuni-cream': '#fcfaf8',
+                    }, 
+                    fontFamily: { 
+                        sans: ['Montserrat', 'sans-serif'],
+                        lexend: ['"Lexend Deca"', 'sans-serif'],
+                        opensans: ['"Open Sans"', 'sans-serif'],
+                        georama: ['"Georama"', 'sans-serif'],
+                    } 
+                }
+            }
+        };
+    </script>
+    <style> 
+        .sticky-header { position: sticky; top: -1px; z-index: 50; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-smooth { scroll-behavior: smooth; }
+
+        /* Remove default number arrows */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* iOS Bottom Sheet Transition */
+        .ios-bottom-sheet { transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1); }
+    </style>
+</head>
+<body class="font-sans text-saabuni-dark bg-white antialiased overflow-x-hidden">
+    
+    <!-- Announcement Bar -->
+    <div class="bg-saabuni-dark text-white text-xs md:text-sm text-center py-2.5 px-4 cursor-pointer hover:bg-black transition-colors flex items-center justify-center gap-2 -mt-px" onclick="window.location.href='contact us.html'">
+        <span>🌍 We proudly offer Worldwide Delivery!</span>
+        <span class="font-bold underline">Contact us for details</span>
+    </div>
+
+    <!-- Main Header -->
+    <header class="bg-saabuni-salmon text-white sticky-header shadow-md w-full">
+        <div class="w-full px-4 md:px-8 lg:px-12 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center shrink-0">
+                <img alt="miss piumi Logo" class="h-16 md:h-20 w-auto object-contain" src="logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                <span style="display:none;" class="text-2xl font-bold tracking-tighter">miss piumi</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-bold uppercase tracking-wider">
+                <a class="hover:text-saabuni-yellow transition-colors" href="index.html">Home</a>
+                <a class="hover:text-saabuni-yellow transition-colors" href="categories.html">All Products</a>
+                <a class="hover:text-saabuni-yellow transition-colors" href="about us.html">About Us</a>
+                <a class="hover:text-saabuni-yellow transition-colors" href="Ayurveda.html">Ayurveda</a>
+                <a class="hover:text-saabuni-yellow transition-colors" href="contact us.html">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-5">
+                <button onclick="toggleCart(true)" class="hover:text-saabuni-yellow transition-colors cursor-pointer relative block">
+                    <span class="material-icons-round text-2xl">shopping_bag</span>
+                    <span id="cart-badge" class="absolute -top-2 -right-2 bg-saabuni-yellow text-saabuni-dark text-[10px] font-bold h-5 w-5 flex items-center justify-center rounded-full hidden shadow-sm">0</span>
+                </button>
+                <!-- Mobile Menu Toggle Button -->
+                <button onclick="openMobileMenu()" class="md:hidden hover:text-saabuni-yellow transition-colors cursor-pointer relative block">
+                    <span class="material-icons-round text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BEGIN: Advanced Mobile Menu Sidebar -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/60 z-[110] hidden opacity-0 transition-opacity duration-300" onclick="closeMobileMenu()"></div>
+    <div id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-[85%] max-w-sm bg-saabuni-dark/95 backdrop-blur-2xl z-[111] shadow-2xl transform -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] flex flex-col overflow-y-auto">
+        <div class="flex justify-end p-6">
+            <button onclick="closeMobileMenu()" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-saabuni-salmon transition-colors">
+                <span class="material-icons-round text-2xl">close</span>
+            </button>
+        </div>
+        
+        <!-- Mobile Search Bar -->
+        <div class="px-8 mt-2 relative z-50">
+            <span class="material-icons-round absolute left-12 top-[18px] text-gray-400 text-xl">search</span>
+            <input type="text" id="mobile-search-input" placeholder="Search products..." class="w-full bg-black/40 border border-white/10 text-white rounded-[12px] py-4 pl-12 pr-4 focus:outline-none focus:border-saabuni-salmon font-medium shadow-inner" autocomplete="off">
+            <div id="mobile-search-suggestions" class="absolute top-full left-8 right-8 mt-2 bg-saabuni-cream border border-gray-200 rounded-xl overflow-hidden hidden z-50 max-h-60 overflow-y-auto shadow-2xl"></div>
+        </div>
+
+        <nav class="flex flex-col gap-6 px-8 mt-8">
+            <a href="index.html" class="text-3xl font-lexend font-bold text-white mobile-link hover:text-saabuni-salmon transition-colors">Home</a>
+            <a href="categories.html" class="text-3xl font-lexend font-bold text-white mobile-link hover:text-saabuni-salmon transition-colors">All Products</a>
+            <a href="about us.html" class="text-3xl font-lexend font-bold text-white mobile-link hover:text-saabuni-salmon transition-colors">About Us</a>
+            <a href="Ayurveda.html" class="text-3xl font-lexend font-bold text-white mobile-link hover:text-saabuni-salmon transition-colors">Ayurveda</a>
+            <a href="contact us.html" class="text-3xl font-lexend font-bold text-white mobile-link hover:text-saabuni-salmon transition-colors">Contact Us</a>
+        </nav>
+
+        <!-- Mobile Brand Categories -->
+        <div class="px-8 mt-8">
+            <h4 class="text-xs text-gray-500 uppercase tracking-widest font-bold mb-4">Shop By Category</h4>
+            <div id="mobile-menu-categories" class="flex flex-wrap gap-2.5">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+        
+        <!-- Contact Area -->
+        <div class="mt-auto p-8 border-t border-white/10">
+            <div class="mb-2 space-y-4">
+                <a href="tel:+94700000000" class="flex items-center gap-4 text-white hover:text-saabuni-salmon transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><span class="material-icons-round text-xl">call</span></div>
+                    <span class="font-bold tracking-wider">Call Us</span>
+                </a>
+                <a href="https://wa.me/94700000000" target="_blank" class="flex items-center gap-4 text-white hover:text-green-500 transition-colors">
+                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><span class="material-icons-round text-xl">chat</span></div>
+                    <span class="font-bold tracking-wider text-sm">WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- END: Mobile Menu Sidebar -->
+
+    <!-- IMAGE POPUP LIGHTBOX -->
+    <div id="image-lightbox" class="fixed inset-0 bg-black/95 z-[150] hidden opacity-0 transition-opacity duration-300 flex flex-col items-center justify-center select-none backdrop-blur-sm">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 md:top-8 md:right-8 text-white/70 hover:text-white p-2 z-[160] transition-colors bg-black/30 rounded-none">
+            <span class="material-icons-round text-3xl">close</span>
+        </button>
+        <div class="relative w-full max-w-6xl h-[60vh] md:h-[75vh] flex items-center justify-center overflow-hidden px-4 md:px-16" id="lightbox-touch-area">
+            <button onclick="changeLightboxImage(-1); event.stopPropagation();" class="absolute left-2 md:left-8 text-white/50 hover:text-white bg-black/40 hover:bg-black/70 p-2 rounded-none transition-all z-[160]">
+                <span class="material-icons-round text-3xl">chevron_left</span>
+            </button>
+            <img id="lightbox-main-img" data-store-image alt="Product photo" class="max-w-full max-h-full object-contain pointer-events-none drop-shadow-2xl" />
+            <button onclick="changeLightboxImage(1); event.stopPropagation();" class="absolute right-2 md:right-8 text-white/50 hover:text-white bg-black/40 hover:bg-black/70 p-2 rounded-none transition-all z-[160]">
+                <span class="material-icons-round text-3xl">chevron_right</span>
+            </button>
+        </div>
+        <div id="lightbox-thumbnails" class="flex gap-3 mt-6 overflow-x-auto max-w-[90vw] md:max-w-4xl px-4 pb-4 hide-scrollbar z-[160]"></div>
+    </div>
+    
+    <!-- INFO POPUP MODAL (How To Use) -->
+    <div id="info-modal-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[300] hidden opacity-0 transition-opacity duration-300" onclick="closeInfoModal()"></div>
+    <div id="info-modal" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-md bg-white z-[301] shadow-[0_20px_60px_rgba(0,0,0,0.3)] hidden opacity-0 transition-all duration-300 scale-95 flex flex-col max-h-[85vh] rounded-none">
+        <div class="flex justify-between items-center p-5 border-b border-gray-100 bg-saabuni-gray">
+            <h3 id="info-modal-title" class="text-base font-bold text-saabuni-dark uppercase tracking-widest font-lexend"></h3>
+            <button onclick="closeInfoModal()" class="text-gray-500 hover:text-saabuni-salmon transition-colors flex items-center justify-center"><span class="material-icons-round">close</span></button>
+        </div>
+        <div id="info-modal-content" class="p-6 overflow-y-auto hide-scrollbar text-gray-800 text-sm leading-relaxed font-medium">
+            <!-- Content Injected -->
+        </div>
+        <div class="p-4 border-t border-gray-100 bg-white">
+            <button onclick="closeInfoModal()" class="w-full bg-saabuni-dark text-white py-3 font-bold uppercase tracking-widest text-xs hover:bg-saabuni-salmon transition-colors rounded-none">Close Details</button>
+        </div>
+    </div>
+
+    <!-- MAIN PRODUCT CONTENT -->
+    <main class="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-12 lg:px-24 py-12 md:py-16 min-h-[60vh]" id="product-container">
+        
+        <!-- Skeleton Loading State -->
+        <div id="loading-state" class="w-full animate-pulse flex flex-col lg:grid lg:grid-cols-12 lg:gap-12 lg:gap-20">
+            <div class="w-48 h-4 bg-gray-200 mb-8 rounded lg:col-span-12 order-1"></div>
+            <div class="order-2 lg:hidden w-full mb-6">
+                <div class="w-24 h-3 bg-gray-200 mb-3"></div><div class="w-3/4 h-8 bg-gray-200 mb-4"></div>
+            </div>
+            <div class="order-3 lg:col-span-6 flex flex-col w-full">
+                <div class="w-full h-[400px] bg-gray-100 mb-6"></div>
+                <div class="flex gap-4"><div class="w-20 h-20 bg-gray-100"></div><div class="w-20 h-20 bg-gray-100"></div></div>
+            </div>
+            <div class="order-4 lg:col-span-6 flex flex-col w-full mt-6 lg:mt-0">
+                <div class="hidden lg:block mb-6"><div class="w-24 h-3 bg-gray-200 mb-3"></div><div class="w-3/4 h-10 bg-gray-200 mb-4"></div></div>
+                <div class="w-32 h-8 bg-gray-200 mb-8"></div>
+                <div class="w-full h-4 bg-gray-100 mb-3"></div><div class="w-full h-4 bg-gray-100 mb-3"></div>
+                <div class="flex gap-4 mt-8"><div class="w-1/3 h-14 bg-gray-100"></div><div class="flex-grow h-14 bg-gray-200"></div></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- OTHER PRODUCTS SLIDER SECTION (Top Rated) -->
+    <section id="other-products-section" class="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-12 lg:px-24 pb-4 border-t border-gray-100 hidden bg-white md:bg-transparent pt-12 md:pt-16 mt-8 md:mt-12">
+        <div class="flex justify-between items-end mb-8 md:mb-10">
+            <div>
+                <p class="text-xs text-saabuni-salmon uppercase tracking-widest font-bold mb-2">Top Rated</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-2 text-saabuni-dark">Other Products</h2>
+            </div>
+        </div>
+        <div class="relative w-full group">
+            <button onclick="scrollOtherProducts(-1)" class="hidden md:flex absolute -left-6 top-[40%] -translate-y-1/2 z-10 w-14 h-14 bg-white/95 backdrop-blur-md border border-gray-100 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.1)] items-center justify-center text-saabuni-dark hover:text-saabuni-salmon hover:-translate-x-1 transition-all duration-300 opacity-0 group-hover:opacity-100">
+                <span class="material-icons-round text-2xl">arrow_back</span>
+            </button>
+            <div id="other-products-slider" class="flex overflow-x-auto hide-scrollbar snap-x snap-mandatory gap-4 md:gap-6 pb-8 scroll-smooth w-full">
+                <!-- Dynamic Injection -->
+            </div>
+            <button onclick="scrollOtherProducts(1)" class="hidden md:flex absolute -right-6 top-[40%] -translate-y-1/2 z-10 w-14 h-14 bg-white/95 backdrop-blur-md border border-gray-100 rounded-full shadow-[0_4px_20px_rgba(0,0,0,0.1)] items-center justify-center text-saabuni-dark hover:text-saabuni-salmon hover:translate-x-1 transition-all duration-300 opacity-0 group-hover:opacity-100">
+                <span class="material-icons-round text-2xl">arrow_forward</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Footer -->
+    <footer class="bg-[#fef4f3] text-saabuni-dark border-t-4 border-saabuni-salmon w-full relative flex flex-col mt-12 md:mt-0">
+        <div class="relative w-full pt-16 pb-12 px-4 md:px-8 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <img alt="miss piumi Logo" class="h-16 w-auto object-contain" src="logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+                        <span style="display:none;" class="text-2xl font-bold tracking-tighter">miss piumi</span>
+                    </div>
+                    <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-6">Embracing the ancient wisdom of Ayurveda to bring you clean, effective, and soul-soothing self-care rituals.</p>
+                    <div class="flex space-x-4">
+                        <a class="w-10 h-10 rounded-none bg-saabuni-salmon flex items-center justify-center hover:bg-saabuni-dark transition-colors text-white shadow-md" href="#" aria-label="Facebook">
+                            <svg fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                        </a>
+                        <a class="w-10 h-10 rounded-none bg-saabuni-salmon flex items-center justify-center hover:bg-saabuni-dark transition-colors text-white shadow-md" href="#" aria-label="Instagram">
+                            <svg fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"/></svg>
+                        </a>
+                        <a class="w-10 h-10 rounded-none bg-saabuni-salmon flex items-center justify-center hover:bg-saabuni-dark transition-colors text-white shadow-md" href="#" aria-label="TikTok">
+                            <svg fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-sm md:text-base font-bold uppercase tracking-widest mb-6 text-saabuni-salmon">Explore</h4>
+                    <ul class="space-y-3 text-sm md:text-base text-gray-600 font-medium">
+                        <li><a class="hover:text-saabuni-salmon transition-colors flex items-center gap-2" href="categories.html"><span class="material-icons-round text-[14px]">chevron_right</span> Shop All</a></li>
+                        <li><a class="hover:text-saabuni-salmon transition-colors flex items-center gap-2" href="about us.html"><span class="material-icons-round text-[14px]">chevron_right</span> Our Story</a></li>
+                        <li><a class="hover:text-saabuni-salmon transition-colors flex items-center gap-2" href="contact us.html"><span class="material-icons-round text-[14px]">chevron_right</span> Worldwide Delivery</a></li>
+                        
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm md:text-base font-bold uppercase tracking-widest mb-6 text-saabuni-salmon">Newsletter</h4>
+                    <p class="text-sm md:text-base text-gray-600 mb-4 font-medium">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <form id="newsletter-form" class="flex flex-col space-y-3" onsubmit="handleNewsletterSubmit(event)">
+                        <input id="newsletter-email" class="bg-white border border-[#fbd4cf] p-4 text-sm md:text-base focus:border-saabuni-salmon outline-none text-saabuni-dark rounded-none placeholder-gray-400 shadow-sm" placeholder="Enter your email" type="email" required/>
+                        <button class="bg-saabuni-salmon text-white py-4 uppercase tracking-widest text-xs md:text-sm font-bold hover:bg-saabuni-dark transition-colors rounded-none shadow-md" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="w-full bg-[#fef4f3] relative z-20 border-t border-[#fbd4cf] py-8 px-4 flex flex-col items-center text-xs md:text-sm text-gray-500 font-medium text-center">
+            <p class="mb-6">© 2026 miss piumi. All Rights Reserved.</p>
+            <div class="flex flex-col items-center justify-center gap-1.5 text-gray-600">
+                <div class="flex items-center justify-center gap-2">
+                    <img src="hich.png" alt="Hich Web Logo" class="h-5 w-auto object-contain" onerror="this.style.display='none'">
+                    <span>Design and developed by hich web</span>
+                </div>
+                <span>www.hich.it.com | 071-1112-115</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PWA INSTALL TOAST POPUP -->
+    <div id="pwa-install-toast" class="fixed top-12 left-1/2 transform -translate-x-1/2 w-[95%] sm:w-auto max-w-sm bg-white border border-gray-100 px-4 py-3 rounded-none shadow-2xl z-[9999] flex items-center justify-between gap-3 transition-all duration-500 -translate-y-32 opacity-0 pointer-events-none">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+            <img src="icon.png" class="w-10 h-10 shrink-0 object-contain rounded-none" onerror="this.src='logo.png'">
+            <div class="flex flex-col flex-1 min-w-0">
+                <span class="text-sm font-bold text-saabuni-dark leading-tight truncate font-lexend">Install miss piumi</span>
+                <span class="text-[10px] text-gray-500 font-medium leading-tight truncate">Fast, native app experience</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 pl-3 border-l border-gray-100 shrink-0">
+            <button id="pwa-install-btn" class="bg-saabuni-salmon text-white px-4 py-2 rounded-none text-xs font-bold shadow-md hover:bg-saabuni-dark transition-colors active:scale-95 flex items-center gap-1">
+                Install <span id="pwa-countdown" class="bg-white/20 px-1.5 py-0.5 rounded-none text-[10px] font-mono leading-none ml-1">5s</span>
+            </button>
+            <button id="pwa-close-btn" class="w-8 h-8 flex items-center justify-center bg-gray-50 rounded-none text-gray-400 hover:bg-gray-200 transition-colors active:scale-95">
+                <span class="material-icons-round text-lg">close</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- GLOBAL CART SIDEBAR -->
+    <div id="cart-sidebar-overlay" class="fixed inset-0 bg-black/60 z-[120] hidden opacity-0 transition-opacity duration-300" onclick="toggleCart(false)"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 bottom-0 w-[90%] max-w-md bg-white z-[121] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-saabuni-gray">
+            <h2 class="text-xl font-bold uppercase tracking-wider text-saabuni-dark flex items-center gap-2">
+                <span class="material-icons-round">shopping_bag</span> Your Cart
+            </h2>
+            <button onclick="toggleCart(false)" class="text-gray-500 hover:text-saabuni-salmon transition-colors p-1"><span class="material-icons-round">close</span></button>
+        </div>
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-6"></div>
+        <div class="p-6 border-t border-gray-100 bg-white shadow-[0_-10px_20px_-10px_rgba(0,0,0,0.05)]">
+            <div class="flex justify-between font-bold text-xl mb-6 text-saabuni-dark"><span>Total:</span><span id="cart-total-price">LKR 0.00</span></div>
+            <button onclick="window.location.href='Checkout.html'" class="w-full bg-saabuni-salmon hover:bg-opacity-90 text-white py-4 font-bold uppercase tracking-wider transition-colors shadow-lg rounded-none">Checkout Now</button>
+        </div>
+    </div>
+
+    <!-- iOS Style Success Notification (Dark Glassmorphism) -->
+    <div id="ios-success-toast" class="fixed top-8 left-1/2 transform -translate-x-1/2 z-[10000] transition-all duration-500 cubic-bezier(0.32, 0.72, 0, 1) -translate-y-32 opacity-0 scale-95 pointer-events-none w-max max-w-[90vw]">
+        <!-- Content injected dynamically via showSuccessToast() -->
+    </div>
+
+    <!-- LOGIC FOR PAGE -->
+    <script>
+        // GLOBALS
+        let currentProductData = null; 
+        let allVariants = []; 
+        let productBaseDetails = {};
+        let allGlobalProducts = [];
+        let cart = JSON.parse(localStorage.getItem('misspiumi_cart')) || [];
+        let lightboxImages = [];
+        let currentLightboxIndex = 0;
+
+        // Modal Variables
+        window.currentProductGuide = '';
+
+
+        // --- MODAL LOGIC ---
+        window.openInfoModal = function(title, contentType) {
+            let contentHtml = '';
+            if (contentType === 'guide') {
+                contentHtml = window.currentProductGuide;
+            }
+
+            document.getElementById('info-modal-title').innerText = title;
+            document.getElementById('info-modal-content').innerHTML = contentHtml;
+            const overlay = document.getElementById('info-modal-overlay');
+            const modal = document.getElementById('info-modal');
+            
+            overlay.classList.remove('hidden');
+            modal.classList.remove('hidden');
+            
+            void overlay.offsetWidth;
+            
+            overlay.classList.remove('opacity-0');
+            modal.classList.remove('opacity-0', 'scale-95');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeInfoModal = function() {
+            const overlay = document.getElementById('info-modal-overlay');
+            const modal = document.getElementById('info-modal');
+            overlay.classList.add('opacity-0');
+            modal.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        };
+
+        // --- SHARED SUCCESS TOAST ---
+        function showSuccessToast(title, message = '', icon = 'check') {
+            const toast = document.getElementById('ios-success-toast');
+            toast.innerHTML = `
+                <div class="bg-gray-900/95 backdrop-blur-3xl backdrop-saturate-200 border border-white/10 shadow-[0_20px_40px_0_rgba(0,0,0,0.4)] rounded-2xl px-5 py-4 flex items-center gap-4 min-w-[250px]">
+                    <div class="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center shrink-0 border border-green-500/30">
+                        <span class="material-icons-round text-green-400 text-xl">${icon}</span>
+                    </div>
+                    <div class="flex flex-col text-left">
+                        <span class="text-sm font-bold text-white leading-none">${title}</span>
+                        ${message ? `<span class="text-[11px] text-gray-300 font-medium mt-1.5 leading-tight">${message}</span>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            toast.classList.remove('-translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('-translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- NEWSLETTER LOGIC ---
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            if(emailInput.value && emailInput.checkValidity()) {
+                emailInput.value = ''; 
+                showSuccessToast('Subscribed!', 'Check your inbox for updates.');
+            }
+        }
+
+        // --- SILENT PWA LOGIC ---
+        function initSilentPWA() {
+            try {
+                const manifest = {
+                    "name": "miss piumi",
+                    "short_name": "miss piumi",
+                    "description": "Ayurvedic Luxury Skincare",
+                    "start_url": window.location.href.split('?')[0].replace('product-details.html', 'index.html'),
+                    "display": "standalone",
+                    "background_color": "#ffffff",
+                    "theme_color": "#eea2c0",
+                    "icons": [
+                        { "src": new URL('icon.png', window.location.href).href, "sizes": "192x192", "type": "image/png" },
+                        { "src": new URL('icon.png', window.location.href).href, "sizes": "512x512", "type": "image/png" }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'});
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = URL.createObjectURL(manifestBlob);
+                document.head.appendChild(link);
+
+                if ('serviceWorker' in navigator) {
+                    const swCode = `
+                        self.addEventListener('install', (e) => self.skipWaiting());
+                        self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+                        self.addEventListener('fetch', (e) => {
+                            e.respondWith(fetch(e.request).catch(() => new Response('Offline')));
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], {type: 'application/javascript'});
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(err => console.log('SW registration skipped or failed in sandbox.'));
+                }
+            } catch(e) {
+                console.log("PWA config error", e);
+            }
+        }
+
+        // --- MOBILE MENU LOGIC ---
+        function openMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            overlay.classList.remove('hidden'); void overlay.offsetWidth; 
+            overlay.classList.remove('opacity-0'); menu.classList.remove('-translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('mobile-menu-overlay');
+            overlay.classList.add('opacity-0'); menu.classList.add('-translate-x-full');
+            setTimeout(() => { overlay.classList.add('hidden'); document.body.style.overflow = ''; }, 300);
+        }
+
+        // --- LIVE SEARCH LOGIC ---
+        function setupLiveSearch(inputId, suggestionsId) {
+            const input = document.getElementById(inputId);
+            const suggestions = document.getElementById(suggestionsId);
+            
+            if (!input || !suggestions) return;
+
+            input.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                if(query.length === 0) {
+                    suggestions.classList.add('hidden');
+                    return;
+                }
+                
+                const results = allGlobalProducts.filter(p => 
+                    (p[3] && p[3].toLowerCase().includes(query)) || 
+                    (p[2] && p[2].toLowerCase().includes(query))
+                ).slice(0, 5); 
+                
+                if(results.length === 0) {
+                    suggestions.innerHTML = '<div class="p-5 text-center text-gray-500 text-sm font-medium">No products found.</div>';
+                    suggestions.classList.remove('hidden');
+                    return;
+                }
+                
+                suggestions.innerHTML = results.map(row => {
+                    const id = row[0];
+                    const name = row[3];
+                    const { basePrice, offerPrice } = extractPriceDetails(row[5]);
+                    const priceToDisplay = offerPrice ? offerPrice : basePrice;
+                    const img = catalogCover(row);
+                    
+                    return `
+                        <a href="product-details.html?id=${encodeURIComponent(id)}" class="flex items-center gap-4 p-4 hover:bg-gray-50 transition-colors">
+                            <img alt="" data-store-image decoding="async" src="${escapeStoreText(img)}" class="w-12 h-12 object-cover rounded shadow-sm bg-gray-100"/>
+                            <div class="flex-grow">
+                                <h4 class="text-sm font-bold text-saabuni-dark line-clamp-1">${name}</h4>
+                                <div class="text-xs text-saabuni-salmon font-bold mt-0.5">LKR ${priceToDisplay.toFixed(2)}</div>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+                suggestions.classList.remove('hidden');
+            });
+            
+            document.addEventListener('click', (e) => {
+                if(!input.contains(e.target) && !suggestions.contains(e.target)) {
+                    suggestions.classList.add('hidden');
+                }
+            });
+        }
+
+        // Shared Price Parser
+        function extractPriceDetails(rawQuantities) {
+            let basePrice = 0, offerPrice = null, discountPercent = null;
+            try {
+                if (rawQuantities) {
+                    let cleanJson = rawQuantities.replace(/'/g, '"');
+                    const parsed = JSON.parse(cleanJson);
+                    let items = Array.isArray(parsed) ? parsed : [parsed];
+                    
+                    let offerItems = items.filter(item => item.offer_price && item.offer_price.toString().trim() !== '');
+                    let selectedItem;
+
+                    if (offerItems.length > 0) {
+                        selectedItem = offerItems.reduce((min, item) => 
+                            parseFloat(item.offer_price) < parseFloat(min.offer_price) ? item : min
+                        );
+                    } else {
+                        selectedItem = items.reduce((min, item) => 
+                            (parseFloat(item.price) || 0) < (parseFloat(min.price) || 0) ? item : min
+                        );
+                    }
+
+                    basePrice = parseFloat(selectedItem.price) || 0;
+                    if(selectedItem.offer_price && selectedItem.offer_price.toString().trim() !== '') {
+                        offerPrice = parseFloat(selectedItem.offer_price);
+                        if (basePrice > 0 && offerPrice < basePrice) {
+                            discountPercent = Math.round(((basePrice - offerPrice) / basePrice) * 100);
+                        }
+                    }
+                }
+            } catch (e) { basePrice = parseFloat(rawQuantities) || 0; }
+            return { basePrice, offerPrice, discountPercent };
+        }
+
+        // --- CART LOGIC ---
+        function toggleCart(show) {
+            const sidebar = document.getElementById('cart-sidebar'); const overlay = document.getElementById('cart-sidebar-overlay');
+            if(show === true || sidebar.classList.contains('translate-x-full')) {
+                overlay.classList.remove('hidden'); void overlay.offsetWidth; overlay.classList.remove('opacity-0'); sidebar.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden'; updateCartUI();
+            } else {
+                overlay.classList.add('opacity-0'); sidebar.classList.add('translate-x-full');
+                setTimeout(() => { overlay.classList.add('hidden'); document.body.style.overflow = ''; }, 300);
+            }
+        }
+        
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge'); const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            if(badge) { badge.textContent = totalQty; badge.classList.toggle('hidden', totalQty === 0); }
+            const container = document.getElementById('cart-items-container'); const totalEl = document.getElementById('cart-total-price');
+            if(!container) return;
+            if(cart.length === 0) { container.innerHTML = '<div class="text-center text-gray-400 py-10 flex flex-col items-center"><span class="material-icons-round text-5xl mb-4 opacity-50">shopping_bag</span>Your cart is empty.</div>'; totalEl.textContent = 'LKR 0.00'; return; }
+            let cartTotalValue = 0;
+            container.innerHTML = cart.map((item, index) => {
+                cartTotalValue += item.price * item.qty;
+                return `<div class="flex gap-4 border-b border-gray-100 pb-4"><img data-store-image decoding="async" src="${escapeStoreText(getDriveImageUrl(item.image))}" alt="${escapeStoreText(item.name)}" class="w-20 h-20 object-cover bg-saabuni-gray rounded-none"><div class="flex-grow flex flex-col justify-between"><div><h4 class="text-sm font-bold text-saabuni-dark leading-tight">${item.name}</h4>${item.variant ? `<p class="text-xs text-gray-500 mt-0.5">Size: ${item.variant}</p>` : ''}<div class="text-saabuni-salmon font-bold text-sm mt-1">LKR ${item.price.toFixed(2)}</div></div><div class="flex items-center justify-between mt-2"><div class="flex items-center border border-gray-200 rounded-none overflow-hidden"><button onclick="updateCartQty(${index}, -1)" class="px-2 py-1 bg-gray-50 text-gray-500 hover:text-saabuni-salmon hover:bg-gray-100 transition-colors">-</button><span class="px-3 font-bold text-sm bg-white">${item.qty}</span><button onclick="updateCartQty(${index}, 1)" class="px-2 py-1 bg-gray-50 text-gray-500 hover:text-saabuni-salmon hover:bg-gray-100 transition-colors">+</button></div><button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 transition-colors"><span class="material-icons-round text-lg">delete_outline</span></button></div></div></div>`;
+            }).join('');
+            totalEl.textContent = `LKR ${cartTotalValue.toFixed(2)}`;
+        }
+        
+        function updateCartQty(index, delta) { cart[index].qty += delta; if(cart[index].qty <= 0) cart.splice(index, 1); localStorage.setItem('misspiumi_cart', JSON.stringify(cart)); updateCartUI(); }
+        function removeFromCart(index) { cart.splice(index, 1); localStorage.setItem('misspiumi_cart', JSON.stringify(cart)); updateCartUI(); }
+
+        // --- LIGHTBOX LOGIC ---
+        function openLightbox(index) {
+            if(lightboxImages.length === 0) return;
+            currentLightboxIndex = index;
+            const lightbox = document.getElementById('image-lightbox');
+            lightbox.classList.remove('hidden'); void lightbox.offsetWidth; 
+            lightbox.classList.remove('opacity-0'); updateLightboxView();
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            const lightbox = document.getElementById('image-lightbox');
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => { lightbox.classList.add('hidden'); document.body.style.overflow = ''; }, 300);
+        }
+        function changeLightboxImage(direction) {
+            currentLightboxIndex += direction;
+            if(currentLightboxIndex < 0) currentLightboxIndex = lightboxImages.length - 1;
+            if(currentLightboxIndex >= lightboxImages.length) currentLightboxIndex = 0;
+            updateLightboxView();
+        }
+        function updateLightboxView() {
+            document.getElementById('lightbox-main-img').alt = productBaseDetails.name + ', photo ' + (currentLightboxIndex + 1);
+            document.getElementById('lightbox-main-img').src = lightboxImages[currentLightboxIndex];
+            const thumbs = document.querySelectorAll('.lightbox-thumb');
+            thumbs.forEach((th, idx) => {
+                if(idx === currentLightboxIndex) {
+                    th.classList.add('border-saabuni-yellow', 'bg-white/20', 'opacity-100');
+                    th.classList.remove('border-transparent', 'opacity-50');
+                    th.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    th.classList.remove('border-saabuni-yellow', 'bg-white/20', 'opacity-100');
+                    th.classList.add('border-transparent', 'opacity-50');
+                }
+            });
+        }
+        window.updateMainImage = function(idx) {
+            const mainImg = document.getElementById('main-product-image');
+            mainImg.src = lightboxImages[idx]; mainImg.setAttribute('data-index', idx);
+            const pageThumbs = document.querySelectorAll('.page-thumb');
+            pageThumbs.forEach((th, i) => {
+                if(i === idx) th.classList.add('border-saabuni-salmon');
+                else th.classList.remove('border-saabuni-salmon');
+            });
+        };
+
+        // --- PRODUCT DATA LOGIC ---
+        document.addEventListener("DOMContentLoaded", function() {
+            updateCartUI();
+            initSilentPWA();
+
+            document.querySelectorAll('.mobile-link').forEach(l => {
+                l.addEventListener('click', closeMobileMenu);
+            });
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            if (!productId) { showError(); return; }
+
+            const sheetCsvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vShmBFmkeNGjB4UM9ejHofw5EVNsktT25Ri8_RPtdZhmarkZ9Rb4VVjwyrUud73_I2YPRK6qg4s_D8P/pub?output=csv";
+
+            Papa.parse(sheetCsvUrl, {
+                download: true,
+                header: false,
+                complete: function(results) {
+                    allGlobalProducts = results.data.slice(1).filter(isPublicProduct);
+                    
+                    // Populate Mobile Menu Categories
+                    const categories = [...new Set(allGlobalProducts.map(p => p[2] || 'Uncategorized').filter(c => c.trim() !== ''))];
+                    const mobileMenuCatContainer = document.getElementById('mobile-menu-categories');
+                    if(mobileMenuCatContainer) {
+                        mobileMenuCatContainer.innerHTML = categories.map(cat => {
+                            const safeCatStr = encodeURIComponent(cat);
+                            return `<a href="categories.html?cat=${safeCatStr}" class="bg-white/10 text-white px-4 py-1.5 rounded-none text-[10px] font-bold uppercase tracking-wider border border-white/5 hover:bg-saabuni-salmon transition-colors">${cat}</a>`;
+                        }).join('');
+                    }
+
+                    setupLiveSearch('mobile-search-input', 'mobile-search-suggestions');
+
+                    const product = allGlobalProducts.find(row => row[0] === productId);
+                    if (!product) { showError(); return; }
+                    renderProductDetails(product);
+
+                    // Load other products
+                    const otherProducts = allGlobalProducts.filter(p => p[0] !== productId);
+                    if(otherProducts.length > 0) {
+                        renderOtherProductsSlider(otherProducts);
+                        document.getElementById('other-products-section').classList.remove('hidden');
+                    }
+                },
+                error: function() { showError(true); }
+            });
+
+            // Swipe for Lightbox
+            const touchArea = document.getElementById('lightbox-touch-area');
+            let touchstartX = 0, touchendX = 0;
+            if(touchArea) {
+                touchArea.addEventListener('touchstart', e => { touchstartX = e.changedTouches[0].screenX; });
+                touchArea.addEventListener('touchend', e => { 
+                    touchendX = e.changedTouches[0].screenX; 
+                    if (touchendX < touchstartX - 50) changeLightboxImage(1); 
+                    if (touchendX > touchstartX + 50) changeLightboxImage(-1); 
+                });
+            }
+        });
+
+        function renderProductDetails(row) {
+            const id = row[0];
+            const category = row[2] || 'Uncategorized';
+            const name = row[3];
+            
+            // Format Description, Guide, Notes (Convert 5 spaces to double break)
+            const description = (row[4] || '').replace(/\s{5,}/g, '<br/><br/>').replace(/\n/g, '<br/>');
+            const guide = (row[16] || '').replace(/\s{5,}/g, '<br/><br/>').replace(/\n/g, '<br/>');
+            const notes = (row[17] || '').replace(/\s{5,}/g, '<br/><br/>').replace(/\n/g, '<br/>');
+            
+            // Store globally for Modal usage
+            window.currentProductGuide = guide;
+
+            const rawQuantities = row[5];
+            const availability = row[18];
+
+            const images = [];
+            for (let i = 6; i <= 15; i++) {
+                if (row[i] && row[i].trim() !== "") images.push(getDriveImageUrl(row[i]));
+            }
+            if (images.length === 0) images.push(imagePlaceholder);
+            lightboxImages = images;
+
+            productBaseDetails = { id, name, category, image: images[0] };
+
+            // Parse JSON Quantities explicitly handling single quotes
+            try {
+                if (rawQuantities) {
+                    let cleanJson = rawQuantities.replace(/'/g, '"');
+                    let parsed = JSON.parse(cleanJson);
+                    allVariants = Array.isArray(parsed) ? parsed : [parsed];
+                }
+            } catch(e) { 
+                console.warn("JSON Variant parsing failed", e);
+                allVariants = [{ qty: 'Standard', price: rawQuantities }]; 
+            }
+
+            const isAvailable = !(availability && availability.toLowerCase().includes('out of stock'));
+            updateProductMetadata(row, images, allVariants, isAvailable);
+            const statusBadge = isAvailable 
+                ? `<span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-none uppercase tracking-wider inline-block">In Stock</span>` 
+                : `<span class="bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-none uppercase tracking-wider inline-block">Out of Stock</span>`;
+
+            let thumbnailsHtml = images.length > 1 ? `<div class="flex gap-4 mt-6 overflow-x-auto hide-scrollbar pb-2">` + 
+                images.map((img, idx) => `<img data-store-image decoding="async" src="${escapeStoreText(img)}" onclick="updateMainImage(${idx})" alt="Photo ${idx + 1} of ${escapeStoreText(name)}" class="page-thumb w-20 h-20 object-cover border-2 cursor-pointer transition-colors p-1 bg-saabuni-gray flex-shrink-0 rounded-none ${idx===0 ? 'border-saabuni-salmon' : 'border-transparent hover:border-gray-300'}">`).join('') + `</div>` : '';
+
+            const container = document.getElementById('product-container');
+            container.innerHTML = `
+                <div class="flex flex-col lg:grid lg:grid-cols-12 lg:gap-12 lg:gap-20">
+                    <div class="order-1 lg:col-span-12 w-full">
+                        <nav class="flex mb-4 lg:mb-8 text-xs font-bold uppercase tracking-wider text-gray-500">
+                            <a href="index.html" class="hover:text-saabuni-salmon transition-colors">Home</a><span class="mx-2">/</span>
+                            <a href="categories.html?cat=${encodeURIComponent(category)}" class="hover:text-saabuni-salmon transition-colors">${category}</a><span class="mx-2">/</span>
+                            <span class="text-saabuni-dark line-clamp-1">${name}</span>
+                        </nav>
+                    </div>
+
+                    <div class="order-2 lg:hidden w-full text-left mb-6">
+                        <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-2 font-lexend">${category}</p>
+                        <h1 class="text-3xl font-extrabold mb-4 text-saabuni-dark leading-tight font-lexend">${name}</h1>
+                        <div>${statusBadge}</div>
+                    </div>
+
+                    <div class="order-3 lg:col-span-6 flex flex-col w-full">
+                        <div class="bg-saabuni-gray rounded-none flex items-center justify-center aspect-[3/4] cursor-pointer relative group overflow-hidden" onclick="openLightbox(parseInt(document.getElementById('main-product-image').getAttribute('data-index')))">
+                            <img fetchpriority="high" data-store-image decoding="async" id="main-product-image" data-index="0" src="${escapeStoreText(images[0])}" alt="${escapeStoreText(name)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"/>
+                            <div class="absolute bottom-4 right-4 bg-white/90 p-2 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity rounded-none pointer-events-none">
+                                <span class="material-icons-round text-saabuni-dark">zoom_out_map</span>
+                            </div>
+                        </div>
+                        ${thumbnailsHtml}
+                    </div>
+
+                    <div class="order-4 lg:col-span-6 flex flex-col text-left w-full mt-6 lg:mt-0">
+                        <div class="hidden lg:block mb-6">
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-2 font-lexend">${category}</p>
+                            <h1 class="text-4xl lg:text-5xl font-extrabold mb-6 text-saabuni-dark leading-tight tracking-tight font-lexend">${name}</h1>
+                            <div>${statusBadge}</div>
+                        </div>
+
+                        <!-- NEW INTERACTIVE PANEL (Price -> Size -> Qty -> Cart) -->
+                        <div class="flex flex-col gap-5 mb-8">
+                            <!-- Price -->
+                            <div id="price-display" class="flex items-center gap-3 font-opensans"></div>
+                            
+                            <!-- Controls Container (Size, Qty, Cart) -->
+                            <div class="flex flex-col sm:flex-row flex-wrap items-end gap-3 w-full">
+                                <!-- Variant Selection -->
+                                <div id="variant-selection-area" class="hidden flex-grow w-full sm:w-auto min-w-[150px]">
+                                    <label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Select Size</label>
+                                    <div class="relative w-full">
+                                        <select id="variant-dropdown" class="appearance-none w-full h-[46px] border border-gray-200 bg-white hover:bg-gray-50 focus:border-saabuni-salmon focus:ring-1 focus:ring-saabuni-salmon focus:outline-none pl-4 pr-10 text-xs font-bold text-saabuni-dark transition-all rounded-none cursor-pointer"></select>
+                                        <span class="material-icons-round absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg">expand_more</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-3 w-full sm:w-auto flex-grow">
+                                    <!-- Qty -->
+                                    <div class="flex items-center border border-gray-200 bg-white rounded-none shrink-0 h-[46px]">
+                                        <button onclick="updatePageQty(-1)" class="w-10 h-full text-gray-400 hover:text-saabuni-salmon hover:bg-gray-50 transition-colors flex items-center justify-center"><span class="material-icons-round text-sm">remove</span></button>
+                                        <input type="number" id="page-qty-input" value="1" min="1" class="w-10 h-full text-center font-bold text-saabuni-dark text-sm bg-transparent border-none outline-none appearance-none focus:ring-0 p-0 m-0" readonly>
+                                        <button onclick="updatePageQty(1)" class="w-10 h-full text-gray-400 hover:text-saabuni-salmon hover:bg-gray-50 transition-colors flex items-center justify-center"><span class="material-icons-round text-sm">add</span></button>
+                                    </div>
+                                    
+                                    <!-- Add to Cart -->
+                                    <button onclick="addPageItemToCart()" ${!isAvailable ? 'disabled' : ''} class="${!isAvailable ? 'bg-gray-400 cursor-not-allowed' : 'bg-saabuni-salmon hover:bg-opacity-90 hover:-translate-y-0.5'} h-[46px] flex-grow sm:w-48 text-white font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_20px_-6px_rgba(238,162,192,0.6)] rounded-none transition-all text-xs px-4">
+                                        <span class="material-icons-round text-base">shopping_bag</span> ${isAvailable ? 'Add to Cart' : 'Out of Stock'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-6 flex-grow border-t border-gray-100 pt-8">
+                            <div>
+                                <h4 class="font-bold text-lg mb-2 text-saabuni-dark border-l-4 border-saabuni-salmon pl-3">Description</h4>
+                                <p class="text-gray-800 leading-relaxed text-sm font-medium">${description || 'No description available.'}</p>
+                                ${guide ? `<button onclick="openInfoModal('How To Use', 'guide')" class="mt-4 flex items-center gap-2 text-saabuni-salmon font-bold uppercase tracking-wider text-[11px] hover:text-saabuni-dark transition-colors border-b border-transparent hover:border-saabuni-dark w-fit pb-0.5"><span class="material-icons-round text-[14px]">menu_book</span> Read How To Use</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    ${notes ? `
+                    <div class="order-5 lg:col-span-12 mt-8 lg:mt-12 pt-8 w-full text-left border-t border-gray-100">
+                        <h4 class="font-bold text-lg md:text-xl mb-4 text-saabuni-dark flex items-center gap-2 font-lexend">
+                            <span class="material-icons-round text-saabuni-salmon">info</span> Important Notes
+                        </h4>
+                        <div class="text-gray-700 leading-relaxed text-sm md:text-base font-medium prose">
+                            ${notes}
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+
+            const lbThumbsContainer = document.getElementById('lightbox-thumbnails');
+            lbThumbsContainer.innerHTML = images.map((img, idx) => `<img data-store-image decoding="async" src="${escapeStoreText(img)}" onclick="openLightbox(${idx}); event.stopPropagation();" alt="Photo ${idx + 1} of ${escapeStoreText(name)}" class="lightbox-thumb w-16 h-16 object-cover border-2 border-transparent cursor-pointer transition-all p-1 bg-white/10 opacity-50 hover:opacity-100 flex-shrink-0 rounded-none">`).join('');
+
+            setupVariantUI();
+        }
+
+        function setupVariantUI() {
+            const variantArea = document.getElementById('variant-selection-area');
+            const dropdown = document.getElementById('variant-dropdown');
+            
+            if (allVariants.length > 0 && allVariants[0].qty && allVariants[0].qty !== 'Standard') {
+                variantArea.classList.remove('hidden');
+                
+                dropdown.innerHTML = allVariants.map((v, index) => {
+                    const baseP = parseFloat(v.price) || 0;
+                    let priceLabel = `LKR ${baseP.toFixed(2)}`;
+                    if(v.offer_price && v.offer_price.toString().trim() !== '') {
+                        priceLabel = `Sale LKR ${parseFloat(v.offer_price).toFixed(2)}`;
+                    }
+                    return `<option value="${index}">${v.qty || `Variant ${index+1}`} - ${priceLabel}</option>`;
+                }).join('');
+                
+                dropdown.addEventListener('change', (e) => selectVariant(allVariants[e.target.value]));
+                selectVariant(allVariants[0]);
+            } else {
+                selectVariant(allVariants[0]);
+            }
+        }
+
+        function selectVariant(variant) {
+            currentProductData = variant; 
+            const priceDisplay = document.getElementById('price-display');
+            const basePrice = parseFloat(variant.price) || 0;
+            
+            if (variant.offer_price && variant.offer_price.toString().trim() !== '') {
+                const offerP = parseFloat(variant.offer_price);
+                let discountPercent = 0;
+                if (basePrice > 0 && offerP < basePrice) {
+                    discountPercent = Math.round(((basePrice - offerP) / basePrice) * 100);
+                }
+                
+                priceDisplay.innerHTML = `
+                    <span class="text-3xl md:text-4xl font-extrabold text-red-600">LKR ${offerP.toFixed(2)}</span>
+                    <span class="text-lg md:text-xl line-through text-gray-400 font-medium mt-1">LKR ${basePrice.toFixed(2)}</span>
+                    ${discountPercent > 0 ? `<span class="ml-3 bg-red-100 text-red-800 text-xs font-bold px-2 py-1 rounded-none uppercase tracking-wider">-${discountPercent}%</span>` : ''}
+                `;
+            } else {
+                priceDisplay.innerHTML = `<span class="text-3xl md:text-4xl font-extrabold text-saabuni-dark">LKR ${basePrice.toFixed(2)}</span>`;
+            }
+        }
+
+        window.updatePageQty = function(delta) {
+            const input = document.getElementById('page-qty-input');
+            if(!input) return; 
+            let val = parseInt(input.value) + delta;
+            if(val < 1) val = 1; input.value = val;
+        }
+
+        window.addPageItemToCart = function() {
+            if(!currentProductData) return;
+            const qty = parseInt(document.getElementById('page-qty-input').value) || 1;
+            const basePrice = parseFloat(currentProductData.price) || 0;
+            const offerP = currentProductData.offer_price;
+            const finalPrice = (offerP && offerP.toString().trim() !== '') ? parseFloat(offerP) : basePrice;
+
+            const item = {
+                id: productBaseDetails.id + '-' + (currentProductData.qty || 'std'),
+                name: productBaseDetails.name,
+                variant: currentProductData.qty === 'Standard' ? null : currentProductData.qty,
+                price: finalPrice,
+                image: productBaseDetails.image,
+                qty: qty
+            };
+            
+            let cartData = JSON.parse(localStorage.getItem('misspiumi_cart')) || [];
+            const existing = cartData.find(i => i.id === item.id);
+            if(existing) existing.qty += qty; else cartData.push(item);
+            
+            localStorage.setItem('misspiumi_cart', JSON.stringify(cartData));
+            cart = cartData;
+            
+            updateCartUI();
+            
+            // Open the cart automatically
+            toggleCart(true); 
+            
+            // Show Success Notification
+            showSuccessToast('Added to Cart', `${qty}x ${item.name}`, 'check');
+        }
+
+        function showError(temporary = false) {
+            if (!temporary) document.querySelector('meta[name="robots"]').content = 'noindex, follow';
+            document.getElementById('loading-state').classList.remove('animate-pulse');
+            document.getElementById('loading-state').innerHTML = `
+                <div class="col-span-12 flex flex-col items-center justify-center py-20 text-center px-4 mt-8">
+                    <div class="w-24 h-24 bg-saabuni-salmon/10 text-saabuni-salmon rounded-full flex items-center justify-center mb-6">
+                        <span class="material-icons-round text-5xl">search_off</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-saabuni-dark mb-4 font-lexend">${temporary ? 'Product temporarily unavailable' : 'Product not found'}</h2>
+                    <p class="text-gray-500 mb-8 max-w-md">${temporary ? 'The catalog could not be loaded. Please refresh the page to try again.' : 'This product may have been removed or the link may be incorrect.'}</p>
+                    <button onclick="window.location.href='categories.html'" class="bg-saabuni-salmon hover:bg-saabuni-dark text-white px-8 py-3.5 uppercase tracking-widest font-bold text-sm transition-colors rounded-none shadow-md">
+                        Browse All Products
+                    </button>
+                </div>`;
+            document.getElementById('other-products-section').classList.add('hidden');
+        }
+
+        // --- SLIDER TALL CARD BUILDER FOR "MORE TO EXPLORE" ---
+        function buildSliderCardHtml(row, extraClasses = "") {
+            const id = row[0];
+            const cat = row[2] || 'Skincare';
+            const name = row[3];
+            const { basePrice, offerPrice, discountPercent } = extractPriceDetails(row[5]);
+            const image1 = catalogCover(row);
+            const detailUrl = `product-details.html?id=${encodeURIComponent(id)}`;
+
+            let priceHtml = offerPrice 
+                ? `<span class="text-saabuni-dark">LKR ${offerPrice.toFixed(2)}</span> <span class="line-through text-gray-400 ml-2">LKR ${basePrice.toFixed(2)}</span>` 
+                : `<span class="text-saabuni-dark">LKR ${basePrice.toFixed(2)}</span>`;
+                
+            let badgeHtml = discountPercent 
+                ? `<div class="absolute top-2 left-2 md:top-3 md:left-3 bg-red-600 text-white text-[12px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 shadow-md rounded-none z-10">-${discountPercent}%</div>` 
+                : (offerPrice ? `<div class="absolute top-2 left-2 md:top-3 md:left-3 bg-red-600 text-white text-[12px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 shadow-md rounded-none z-10">Sale</div>` : '');
+
+            let hasVariants = false;
+            try { if(row[5] && row[5].includes('{')) hasVariants = true; } catch(e){}
+            const buttonText = hasVariants ? 'View Details' : 'View Details';
+
+            return `
+                <div class="group cursor-pointer flex flex-col bg-white pb-2 md:pb-0 ${extraClasses}" onclick="window.location.href='${detailUrl}'">
+                    <div class="w-full aspect-[3/4] overflow-hidden relative rounded-none bg-gray-100">
+                        <img loading="lazy" data-store-image decoding="async" alt="${escapeStoreText(name)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${escapeStoreText(image1)}"/>
+                        ${badgeHtml}
+                        <!-- Desktop Hover Navigates to Product Page -->
+                        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 w-[90%] opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block">
+                            <button class="w-full bg-white/90 backdrop-blur-sm text-black py-3 text-[10px] uppercase tracking-widest font-bold hover:bg-saabuni-salmon hover:text-white transition-colors rounded-none" onclick="event.stopPropagation(); window.location.href='${detailUrl}'">${buttonText}</button>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-center md:text-center px-1 sm:px-2 flex flex-col flex-grow justify-between items-center w-full">
+                        <div class="w-full flex flex-col items-center uppercase font-georama font-light gap-0.5">
+                            <p class="text-[11px] sm:text-[12px] text-gray-500 tracking-widest leading-none line-clamp-1">${cat}</p>
+                            <h3 class="text-[14px] sm:text-[15px] text-saabuni-dark font-medium leading-tight line-clamp-2"><a href="${detailUrl}" onclick="event.stopPropagation()">${escapeStoreText(name)}</a></h3>
+                            <div class="text-[13px] sm:text-[14px] leading-none flex justify-center items-center w-full">${priceHtml}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // RENDER "MORE TO EXPLORE" HORIZONTAL SLIDER
+        function renderOtherProductsSlider(productsToSlide) {
+            const container = document.getElementById('other-products-slider');
+            if(!container) return;
+            container.innerHTML = '';
+            
+            const displayProducts = productsToSlide.sort(() => 0.5 - Math.random()).slice(0, 10);
+            displayProducts.forEach(row => {
+                container.insertAdjacentHTML('beforeend', buildSliderCardHtml(row, 'w-[65vw] sm:w-[45vw] md:w-[30vw] lg:w-[22vw] flex-shrink-0 snap-start'));
+            });
+        }
+        
+        function scrollOtherProducts(direction) {
+            const slider = document.getElementById('other-products-slider');
+            if(slider) {
+                const scrollAmount = slider.clientWidth * 0.8;
+                slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+    </script>
+</body>
+</html>

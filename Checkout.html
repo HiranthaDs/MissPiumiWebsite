@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <link rel="stylesheet" href="storefront.css">
+    <script src="storefront.js" defer></script>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="theme-color" content="#eea2c0"/>
+    <title>Checkout | miss piumi</title>
+    <meta name="robots" content="noindex, follow">
+
+    <!-- PWA Icons -->
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <!-- Google Fonts & Material Icons -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'saabuni-salmon': '#eea2c0',
+                        'saabuni-yellow': '#ffc133',
+                        'saabuni-dark': '#1a1a1a',
+                        'saabuni-gray': '#f4f4f4',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        lexend: ['"Lexend Deca"', 'sans-serif'],
+                        opensans: ['"Open Sans"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .sticky-header { position: sticky; top: 0; z-index: 50; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-sans text-saabuni-dark bg-gray-50 antialiased selection:bg-saabuni-salmon selection:text-white">
+
+<!-- BEGIN: Simple Header for Checkout -->
+<header class="bg-saabuni-salmon text-white sticky-header shadow-md w-full">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+        <a href="index.html" class="flex items-center shrink-0">
+            <img alt="miss piumi Logo" class="h-12 object-contain" src="logo.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"/>
+            <span style="display:none;" class="text-xl font-bold tracking-tighter text-white">miss piumi</span>
+        </a>
+        <div class="flex items-center gap-2 text-sm font-bold text-white uppercase tracking-widest">
+            <span class="material-icons-round text-saabuni-yellow">lock</span> Secure Checkout
+        </div>
+    </div>
+</header>
+<!-- END: Header -->
+
+<!-- BEGIN: Checkout Main Content -->
+<main class="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-12 lg:px-24 py-12" id="checkout-container">
+    
+    <div class="mb-10 text-center md:text-left">
+        <h1 class="text-3xl md:text-4xl font-extrabold text-saabuni-dark tracking-tight">Checkout</h1>
+        <p class="text-gray-500 mt-2 font-medium">Please enter your details to complete your order via WhatsApp.</p>
+    </div>
+
+    <!-- Empty Cart State (Hidden by default) -->
+    <div id="empty-cart-message" class="hidden text-center py-20 bg-white shadow-sm border border-gray-100 rounded-sm">
+        <span class="material-icons-round text-6xl text-gray-300 mb-4 block">remove_shopping_cart</span>
+        <h2 class="text-2xl font-bold text-saabuni-dark mb-4">Your cart is empty.</h2>
+        <p class="text-gray-500 mb-8">Add some luxurious items to your cart before proceeding to checkout.</p>
+        <a href="index.html" class="bg-saabuni-salmon text-white px-8 py-4 uppercase tracking-widest font-bold text-sm shadow-md transition-colors hover:bg-saabuni-dark inline-block">Continue Shopping</a>
+    </div>
+
+    <!-- Two Column Checkout Layout -->
+    <div id="checkout-layout" class="flex flex-col lg:flex-row gap-10 lg:gap-16 hidden">
+        
+        <!-- Left Column: Form -->
+        <div class="w-full lg:w-7/12 order-2 lg:order-1">
+            <form id="checkout-form" class="bg-white p-6 md:p-8 shadow-sm border border-gray-100">
+                <h3 class="text-xl font-bold text-saabuni-dark mb-6 border-b border-gray-100 pb-4">Shipping Information</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-2" for="fname">First Name *</label>
+                        <input type="text" id="fname" required class="w-full border-gray-300 rounded-sm shadow-sm focus:border-saabuni-salmon focus:ring focus:ring-saabuni-salmon focus:ring-opacity-20 py-3 px-4 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-2" for="lname">Last Name *</label>
+                        <input type="text" id="lname" required class="w-full border-gray-300 rounded-sm shadow-sm focus:border-saabuni-salmon focus:ring focus:ring-saabuni-salmon focus:ring-opacity-20 py-3 px-4 transition-colors">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-2" for="wa-phone">WhatsApp Number *</label>
+                        <input type="tel" id="wa-phone" required placeholder="e.g. 077 123 4567" class="w-full border-gray-300 rounded-sm shadow-sm focus:border-saabuni-salmon focus:ring focus:ring-saabuni-salmon focus:ring-opacity-20 py-3 px-4 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-2" for="gen-phone">Contact Number *</label>
+                        <input type="tel" id="gen-phone" required placeholder="e.g. 071 987 6543" class="w-full border-gray-300 rounded-sm shadow-sm focus:border-saabuni-salmon focus:ring focus:ring-saabuni-salmon focus:ring-opacity-20 py-3 px-4 transition-colors">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-2" for="email">Email Address (Optional)</label>
+                    <input type="email" id="email" class="w-full border-gray-300 rounded-sm shadow-sm focus:border-saabuni-salmon focus:ring focus:ring-saabuni-salmon focus:ring-opacity-20 py-3 px-4 transition-colors">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-2" for="address">Street Address *</label>
+                    <input type="text" id="address" required placeholder="House number and street name" class="w-full border-gray-300 rounded-sm shadow-sm focus:border-saabuni-salmon focus:ring focus:ring-saabuni-salmon focus:ring-opacity-20 py-3 px-4 transition-colors">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-2" for="city">Town / City *</label>
+                        <input type="text" id="city" required class="w-full border-gray-300 rounded-sm shadow-sm focus:border-saabuni-salmon focus:ring focus:ring-saabuni-salmon focus:ring-opacity-20 py-3 px-4 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-2" for="district">District *</label>
+                        <select id="district" required class="w-full border-gray-300 rounded-sm shadow-sm focus:border-saabuni-salmon focus:ring focus:ring-saabuni-salmon focus:ring-opacity-20 py-3 px-4 transition-colors">
+                            <option value="">Select District</option>
+                            <option value="Colombo">Colombo</option>
+                            <option value="Gampaha">Gampaha</option>
+                            <option value="Kalutara">Kalutara</option>
+                            <option value="Kandy">Kandy</option>
+                            <option value="Galle">Galle</option>
+                            <option value="Matara">Matara</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" id="other-district" placeholder="Type your district" class="hidden w-full border-gray-300 rounded-sm shadow-sm focus:border-saabuni-salmon focus:ring focus:ring-saabuni-salmon focus:ring-opacity-20 py-3 px-4 transition-colors mt-3">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-2" for="postal">Postal Code *</label>
+                        <input type="text" id="postal" required class="w-full border-gray-300 rounded-sm shadow-sm focus:border-saabuni-salmon focus:ring focus:ring-saabuni-salmon focus:ring-opacity-20 py-3 px-4 transition-colors">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1DA851] text-white py-4 px-6 text-sm font-bold uppercase tracking-widest flex items-center justify-center gap-3 transition-colors shadow-lg rounded-sm">
+                    <span class="material-icons-round">chat</span> Place Order via WhatsApp
+                </button>
+                <p class="text-xs text-gray-500 text-center mt-4">By clicking place order, you will be redirected to WhatsApp to confirm your purchase with our team.</p>
+            </form>
+        </div>
+
+        <!-- Right Column: Order Summary -->
+        <div class="w-full lg:w-5/12 order-1 lg:order-2">
+            <div class="bg-white p-6 md:p-8 shadow-sm border border-gray-100 sticky top-24">
+                <h3 class="text-xl font-bold text-saabuni-dark mb-6 border-b border-gray-100 pb-4">Order Summary</h3>
+                
+                <!-- Items list -->
+                <div id="checkout-items-list" class="space-y-4 mb-6 max-h-[40vh] overflow-y-auto hide-scrollbar border-b border-gray-100 pb-6">
+                    <!-- JavaScript injected items -->
+                </div>
+
+                <!-- Totals -->
+                <div class="space-y-3 font-opensans text-sm text-saabuni-dark">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Subtotal</span>
+                        <span class="font-semibold" id="summary-subtotal">LKR 0.00</span>
+                    </div>
+                    <div class="border-t border-gray-200 pt-4 mt-4 flex justify-between items-center text-lg font-bold">
+                        <span>Total</span>
+                        <span class="text-saabuni-salmon text-xl" id="summary-total">LKR 0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+<!-- END: Checkout Main Content -->
+
+<!-- BEGIN: Simple Footer -->
+<footer class="bg-saabuni-dark text-white py-10 mt-auto border-t-4 border-saabuni-salmon w-full">
+    <div class="max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col items-center text-center">
+        <img alt="miss piumi Logo" class="h-10 object-contain mb-4 grayscale opacity-50" src="logo.png" onerror="this.style.display='none';"/>
+        <p class="text-xs text-gray-500 font-medium tracking-wide">© 2026 miss piumi. All Rights Reserved.</p>
+        <div class="flex items-center gap-4 mt-4 text-gray-500">
+            <span class="material-icons-round text-lg">lock</span>
+            <span class="text-xs font-bold uppercase tracking-widest">End-to-End Secure Processing</span>
+        </div>
+    </div>
+</footer>
+<!-- END: Footer -->
+
+<script>
+    const BUSINESS_WHATSAPP_NUMBER = "94768404157"; // Updated WhatsApp number
+
+    let cartData = [];
+    let orderSubtotal = 0;
+    let orderTotal = 0;
+
+    // --- PWA LOGIC (Silent for Checkout) ---
+    // We register the PWA in the background so the app stays installable, 
+    // but we INTENTIONALLY do not show the popup here so users aren't distracted from buying.
+    function initSilentPWA() {
+        try {
+            const manifest = {
+                "name": "miss piumi",
+                "short_name": "miss piumi",
+                "description": "Ayurvedic Luxury Skincare",
+                "start_url": window.location.href.split('?')[0].replace('Checkout.html', 'index.html'),
+                "display": "standalone",
+                "background_color": "#ffffff",
+                "theme_color": "#eea2c0",
+                "icons": [
+                    { "src": new URL('icon.png', window.location.href).href, "sizes": "192x192", "type": "image/png" },
+                    { "src": new URL('icon.png', window.location.href).href, "sizes": "512x512", "type": "image/png" }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/manifest+json'});
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(link);
+
+            if ('serviceWorker' in navigator) {
+                const swCode = `
+                    self.addEventListener('install', (e) => self.skipWaiting());
+                    self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+                    self.addEventListener('fetch', (e) => {
+                        e.respondWith(fetch(e.request).catch(() => new Response('Offline')));
+                    });
+                `;
+                const swBlob = new Blob([swCode], {type: 'application/javascript'});
+                navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(err => console.log('SW registration skipped or failed in sandbox.'));
+            }
+        } catch(e) {
+            console.log("PWA config error", e);
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadCheckoutData();
+        initSilentPWA(); // Initialize PWA silently
+        
+        // Handle District 'Other' Option
+        document.getElementById('district').addEventListener('change', function() {
+            const otherDistrictInput = document.getElementById('other-district');
+            if (this.value === 'Other') {
+                otherDistrictInput.classList.remove('hidden');
+                otherDistrictInput.required = true;
+            } else {
+                otherDistrictInput.classList.add('hidden');
+                otherDistrictInput.required = false;
+                otherDistrictInput.value = '';
+            }
+        });
+
+        // Setup Form Submission
+        document.getElementById('checkout-form').addEventListener('submit', handleCheckoutSubmit);
+    });
+
+    function loadCheckoutData() {
+        cartData = JSON.parse(localStorage.getItem('misspiumi_cart')) || [];
+        
+        const emptyState = document.getElementById('empty-cart-message');
+        const checkoutLayout = document.getElementById('checkout-layout');
+        
+        if (cartData.length === 0) {
+            emptyState.classList.remove('hidden');
+            checkoutLayout.classList.add('hidden');
+            return;
+        }
+
+        emptyState.classList.add('hidden');
+        checkoutLayout.classList.remove('hidden');
+
+        renderOrderSummary();
+    }
+
+    function renderOrderSummary() {
+        const itemsListContainer = document.getElementById('checkout-items-list');
+        let itemsHtml = '';
+        orderSubtotal = 0;
+
+        cartData.forEach(item => {
+            const itemTotal = item.price * item.qty;
+            orderSubtotal += itemTotal;
+            
+            itemsHtml += `
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <img data-store-image decoding="async" src="${escapeStoreText(getDriveImageUrl(item.image))}" alt="${escapeStoreText(item.name)}" class="w-16 h-16 object-cover bg-gray-100 rounded shadow-sm border border-gray-200">
+                        <span class="absolute -top-2 -right-2 bg-saabuni-dark text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shadow-md">${item.qty}</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h4 class="text-sm font-bold text-saabuni-dark leading-tight line-clamp-1">${item.name}</h4>
+                        ${item.variant ? `<p class="text-[11px] text-gray-500 mt-0.5 uppercase tracking-wider font-bold">Size: ${item.variant}</p>` : ''}
+                    </div>
+                    <div class="text-sm font-semibold text-saabuni-dark font-opensans">
+                        LKR ${itemTotal.toFixed(2)}
+                    </div>
+                </div>
+            `;
+        });
+
+        itemsListContainer.innerHTML = itemsHtml;
+
+        orderTotal = orderSubtotal; // Removed shipping costs
+
+        document.getElementById('summary-subtotal').textContent = `LKR ${orderSubtotal.toFixed(2)}`;
+        document.getElementById('summary-total').textContent = `LKR ${orderTotal.toFixed(2)}`;
+    }
+
+    function handleCheckoutSubmit(e) {
+        e.preventDefault(); // Prevent standard form submission
+
+        // Gather form data
+        const fname = document.getElementById('fname').value.trim();
+        const lname = document.getElementById('lname').value.trim();
+        const waPhone = document.getElementById('wa-phone').value.trim();
+        const genPhone = document.getElementById('gen-phone').value.trim();
+        const email = document.getElementById('email').value.trim() || 'Not provided';
+        const address = document.getElementById('address').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const postal = document.getElementById('postal').value.trim();
+        
+        let district = document.getElementById('district').value.trim();
+        if (district === 'Other') {
+            district = document.getElementById('other-district').value.trim();
+        }
+
+        // Generate Random 5-digit Order Reference
+        const orderRef = Math.floor(10000 + Math.random() * 90000);
+
+        // Construct WhatsApp Message
+        let waMessage = `*🛍️ NEW ORDER - MISS PIUMI* \n`;
+        waMessage += `*🔖 REFERENCE NO:* #${orderRef}\n\n`;
+        
+        waMessage += `*👤 CUSTOMER DETAILS*\n`;
+        waMessage += `Name: ${fname} ${lname}\n`;
+        waMessage += `WhatsApp No: ${waPhone}\n`;
+        waMessage += `Contact No: ${genPhone}\n`;
+        waMessage += `Email: ${email}\n`;
+        waMessage += `Address: ${address}, ${city}, ${district}\n`;
+        waMessage += `Postal Code: ${postal}\n\n`;
+
+        waMessage += `*🛒 ORDER SUMMARY*\n`;
+        cartData.forEach(item => {
+            waMessage += `▪️ ${item.qty}x ${item.name} ${item.variant ? `(${item.variant})` : ''} - LKR ${(item.price * item.qty).toFixed(2)}\n`;
+        });
+
+        waMessage += `\n*💵 PAYMENT DETAILS*\n`;
+        waMessage += `Subtotal: LKR ${orderSubtotal.toFixed(2)}\n`;
+        waMessage += `*TOTAL AMOUNT: LKR ${orderTotal.toFixed(2)}*\n\n`;
+        
+        waMessage += `Please confirm my order and let me know the payment details. Thank you! ✨`;
+
+        // Encode message for URL
+        const encodedMessage = encodeURIComponent(waMessage);
+        const whatsappUrl = `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+        // Clear the cart
+        localStorage.removeItem('misspiumi_cart');
+        cartData = [];
+
+        // Show Success UI
+        document.getElementById('checkout-container').innerHTML = `
+            <div class="max-w-2xl mx-auto text-center py-20 bg-white p-10 rounded-sm shadow-sm border border-gray-100">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="material-icons-round text-5xl text-green-500">check_circle</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4 text-saabuni-dark tracking-tight">Order Initiated!</h2>
+                <p class="text-saabuni-salmon font-bold text-xl mb-4">Reference No: #${orderRef}</p>
+                <p class="text-gray-600 mb-2 font-medium text-lg">We are redirecting you to WhatsApp to finalize your purchase.</p>
+                <p class="text-gray-500 mb-10 text-sm">If you weren't redirected automatically, click the button below.</p>
+                
+                <a href="${whatsappUrl}" target="_blank" class="bg-[#25D366] hover:bg-[#1DA851] text-white px-10 py-4 uppercase tracking-widest font-bold text-sm shadow-lg transition-colors inline-flex items-center gap-3 rounded-sm mb-6">
+                    <span class="material-icons-round">open_in_new</span> Open WhatsApp Manually
+                </a>
+                
+                <div class="block">
+                    <a href="index.html" class="text-saabuni-salmon font-bold uppercase tracking-widest text-xs hover:underline">Return to Home</a>
+                </div>
+            </div>
+        `;
+
+        // Open WhatsApp in new tab
+        window.open(whatsappUrl, '_blank');
+    }
+</script>
+</body>
+</html>
